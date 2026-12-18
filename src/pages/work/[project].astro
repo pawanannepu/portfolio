@@ -1,0 +1,64 @@
+---
+import Band from "../../components/Band.astro";
+import ProjectLinks from "../../components/ProjectLinks.astro";
+import Page from "../../layouts/Page.astro";
+import {
+  address,
+  allProjects,
+  facts,
+  isPublic,
+  path,
+  type Project,
+  type PublicProject,
+} from "../../projects";
+import { author, to } from "../../site";
+
+interface Props {
+  project: PublicProject;
+  next: Project;
+}
+
+export async function getStaticPaths() {
+  const projects = (await allProjects()).filter(isPublic);
+  return projects.map((project, i) => ({
+    params: { project: project.id },
+    // The last project links back to the first
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }));
+}
+
+const { project, next } = Astro.props;
+const { name, summary, page } = project.data;
+const { file, alt, phoneShape } = page.shot;
+---
+
+<Page title={`${name}, by ${author}`} description={summary} section="Work">
+  <Band title={name} address={address(project)} />
+  <main id="main" class="column">
+    <div class="body wide">
+      <p class="lead">{page.lead}</p>
+      <p class="facts">{facts(page)}</p>
+      <ProjectLinks {name} links={page.links} />
+      <div class="shot" style={`--phone-shape: ${phoneShape}`}>
+        <img src={file.src} width={file.width} height={file.height} {alt} />
+      </div>
+    </div>
+
+    <section class="inside" aria-labelledby="inside">
+      <h2 id="inside">How it works</h2>
+      <ul class="map parts">
+        {page.parts.map((part) => (
+          <li>
+            <h3>{part.name}</h3>
+            <p>{part.text}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="next">
+        <a class="block" href={to(path(next))}>
+          Next: {next.data.name}
+        </a>
+      </p>
+    </section>
+  </main>
+</Page>

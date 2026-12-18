@@ -1,0 +1,125 @@
+---
+import { getEntries, getEntry } from "astro:content";
+import Band from "../components/Band.astro";
+import ProjectLinks from "../components/ProjectLinks.astro";
+import Page from "../layouts/Page.astro";
+import { facts, isPublic } from "../projects";
+import { author, profiles, resumeFile, shortUrl, to } from "../site";
+
+const resume = (await getEntry("resume", "resume"))?.data;
+if (!resume) throw new Error("src/content/resume.yaml is missing.");
+
+const sources = await getEntries(resume.projects.map(({ project }) => project));
+const projects = resume.projects.map((entry, i) => {
+  const source = sources[i];
+  if (!source || !isPublic(source)) {
+    throw new Error(`The resume names "${entry.project.id}", which has no public page.`);
+  }
+  return { ...entry, name: source.data.name, page: source.data.page };
+});
+
+const home = new URL(to(""), Astro.site).href;
+const addresses = [home, ...profiles.filter(({ name }) => name !== "Reddit").map(({ url }) => url)];
+---
+
+<Page title={`Resume, ${author}`} description={resume.headline} section="About">
+  <Band title="Resume" address="0x11" />
+  <main id="main" class="column">
+    <div class="body wide">
+      <div class="print">
+        <p class="name">{author}</p>
+        <div class="links">
+          {addresses.map((url) => (
+            <a href={url}>{shortUrl(url)}</a>
+          ))}
+        </div>
+      </div>
+      <p class="lead">{resume.headline}</p>
+      <p>{resume.summary}</p>
+      <p class="next">
+        <a class="block" href={to(`resume/${resumeFile}`)} download>
+          Download the PDF
+        </a>
+      </p>
+    </div>
+
+    <section class="inside" aria-labelledby="experience">
+      <h2 id="experience">Experience</h2>
+      <ul class="map entry">
+        {resume.experience.map(({ role, company, dates, points, tools }) => (
+          <li>
+            <h3>
+              {role}, {company}
+            </h3>
+            <span class="dates">{dates}</span>
+            <ul class="points">
+              {points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+            <p class="facts">{tools.join(", ")}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="inside" aria-labelledby="projects">
+      <h2 id="projects">Projects</h2>
+      <ul class="map entry">
+        {projects.map(({ name, title, points, tools, page }) => (
+          <li>
+            <h3>{name}</h3>
+            <ProjectLinks {name} links={{ site: page.links.site, source: page.links.source }} />
+            <p>
+              {title}. <span class="facts">{facts(page)}</span>
+            </p>
+            <ul class="points">
+              {points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+            <p class="facts">{tools.join(", ")}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="inside" aria-labelledby="skills">
+      <h2 id="skills">Skills</h2>
+      <ul class="map parts">
+        {resume.skills.map(({ name, items }) => (
+          <li>
+            <h3>{name}</h3>
+            <p>{items.join(", ")}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="inside" aria-labelledby="awards">
+      <h2 id="awards">Awards</h2>
+      <ul class="map parts">
+        {resume.awards.map(({ title, detail }) => (
+          <li>
+            <h3>{title}</h3>
+            <p>{detail}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="inside" aria-labelledby="education">
+      <h2 id="education">Education</h2>
+      <ul class="map entry">
+        {resume.education.map(({ school, dates, degree, detail }) => (
+          <li>
+            <h3>{school}</h3>
+            <span class="dates">{dates}</span>
+            <p>{degree}</p>
+            <p class="facts">{detail}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+</Page>

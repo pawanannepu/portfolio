@@ -1,0 +1,27 @@
+# 1,242 test cases, counted in the source on 19 December 2026
+name: pk
+row: 1
+summary: A terminal coding agent. One binary, eleven model providers, no telemetry.
+page:
+  lead: Open it in a project and say what you want in plain words. It reads the code, edits files, runs commands and shows every change as a diff.
+  languages: [TypeScript]
+  tests: 1200
+  status: v1.0.3
+  links:
+    site: https://pawanannepu.github.io/pk/
+    demo: https://pawanannepu.github.io/pk/demo/pk-cli.mp4
+    source: https://github.com/pawanannepu/pk
+  shot:
+    file: ../../assets/projects/pk.webp
+    alt: pk in a terminal, writing an HTML file and showing the new lines as a diff, with context use on the left.
+  parts:
+    - name: agent loop
+      text: Builds the context, calls the model and runs its tools. It summarizes old messages before the window fills up.
+    - name: providers
+      text: Each vendor’s SDK stays inside its own adapter, so the loop never knows which model it is talking to.
+    - name: permissions
+      text: Allow, ask and deny rules. In auto mode, a second model reviews routine actions and blocks the risky ones.
+    - name: sandbox
+      text: Shell commands run under the operating system’s own sandbox. They can write only to the project and temp folders, with no network.
+    - name: event stream
+      text: The terminal interface, the scripting mode and the tests all read the same typed events.

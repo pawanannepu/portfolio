@@ -1,0 +1,35 @@
+---
+import { to } from "../site";
+
+interface Props {
+  section?: string | undefined;
+}
+
+const { section } = Astro.props;
+const here = Astro.url.pathname;
+
+const entries = [
+  { name: "Home", href: to("") },
+  { name: "About", href: to("about/") },
+  { name: "Work", href: to("work/") },
+  { name: "Blogs", href: to("blogs/") },
+  { name: "Products", href: to("products/") },
+  { name: "Contact", href: to("contact/") },
+];
+
+/** "page" on the page itself, and "true" on a page below it, such as a project under Work. */
+const current = ({ name, href }: (typeof entries)[number]) =>
+  name === section ? (href === here ? "page" : "true") : undefined;
+---
+
+<nav class="bar" aria-label="Main">
+  <ul class="column">
+    {entries.map((entry) => (
+      <li>
+        <a href={entry.href} aria-current={current(entry)}>
+          {entry.name}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

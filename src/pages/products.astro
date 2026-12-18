@@ -1,0 +1,12 @@
+---
+import Band from "../components/Band.astro";
+import Page from "../layouts/Page.astro";
+import { author } from "../site";
+---
+
+<Page title={`Products, ${author}`} description={`Products by ${author}.`} section="Products">
+  <Band title="Products" address="0x40" />
+  <main id="main" class="column">
+    <p class="body">Nothing here yet.</p>
+  </main>
+</Page>

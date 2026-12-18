@@ -1,0 +1,26 @@
+---
+import type { PageData } from "../projects";
+
+interface Props {
+  name: string;
+  links: Partial<PageData["links"]>;
+}
+
+const { name, links } = Astro.props;
+const labels = [
+  ["site", "Site"],
+  ["demo", "Demo"],
+  ["source", "Source"],
+] as const;
+---
+
+<div class="links">
+  {labels.map(
+    ([key, label]) =>
+      links[key] && (
+        <a href={links[key]} aria-label={`${name} ${key}`}>
+          {label}
+        </a>
+      ),
+  )}
+</div>

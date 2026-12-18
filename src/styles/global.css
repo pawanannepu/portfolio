@@ -1,0 +1,817 @@
+/* The design system. design/DESIGN.md explains the rules behind it.
+
+   --px is one pixel of the portrait. The column, the name and the spacing around them are whole
+   multiples of it, so nothing ever lands on half a screen pixel. */
+
+@font-face {
+  font-family: "Jersey 10";
+  src: url("../assets/fonts/jersey-10.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "M PLUS 1 Code";
+  src: url("../assets/fonts/mplus-1-code-500.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --red: #e21e22;
+  --black: #080808;
+  --grey-dark: #5d5d5d; /* secondary text on off-white */
+  --grey-mid: #969696; /* secondary text on black */
+  --white: #f5f5f5;
+
+  --px: 8px;
+  --column: calc(96 * var(--px));
+  --gutter: 96px; /* holds the hex addresses */
+
+  --mono: "M PLUS 1 Code", ui-monospace, Menlo, Consolas, monospace;
+  /* Jersey 10 is drawn 18.6667 pixels to the em, so its size is one font pixel x 56 / 3 */
+  --jersey: calc(56 / 3);
+}
+
+/* Small tablets, and laptops with a short window */
+@media (max-width: 831px), (max-height: 719px) {
+  :root {
+    --px: 6px;
+  }
+}
+@media (max-width: 623px) {
+  :root {
+    --column: 100%;
+    --gutter: 0px;
+  }
+}
+
+/* ---- Base ---- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* The page is at least one screen tall, so the footer sits at the bottom of short pages */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--white);
+  color: var(--black);
+  font: 16px/24px var(--mono);
+  font-synthesis: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+img {
+  display: block;
+  image-rendering: pixelated;
+}
+p {
+  text-wrap: pretty;
+}
+
+h1,
+h2 {
+  font-family: "Jersey 10", "M PLUS 1 Code", monospace;
+  font-weight: 400;
+  font-kerning: none;
+  -webkit-font-smoothing: antialiased; /* macOS thickens edges by a pixel without this */
+  -moz-osx-font-smoothing: grayscale;
+}
+h2 {
+  font-size: calc(4px * var(--jersey));
+  line-height: 48px;
+}
+h3 {
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+/* Links: a thick red underline, and an instant swap on hover */
+a {
+  color: inherit;
+  text-decoration: underline 4px var(--red);
+  text-underline-offset: 4px;
+  text-decoration-skip-ink: none;
+}
+a:hover {
+  background: var(--black);
+  color: var(--white);
+  text-decoration-color: var(--black);
+}
+a:focus-visible {
+  outline: 4px solid var(--black);
+  outline-offset: 4px;
+}
+
+.column {
+  width: var(--column);
+  margin-inline: auto;
+  /* Centred, but never on a half pixel */
+  margin-left: round(down, calc((100% - var(--column)) / 2), 1px);
+}
+
+/* Only on paper */
+.print {
+  display: none;
+}
+
+/* ---- The bar: the same on every page. The current page is the solid block. ---- */
+
+.skip {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  padding: 12px 16px;
+  background: var(--white);
+}
+.skip:not(:focus) {
+  clip-path: inset(50%);
+}
+.skip:focus-visible {
+  outline-offset: -4px;
+}
+
+.bar {
+  background: var(--black);
+  color: var(--white);
+}
+.bar ul {
+  display: flex;
+  justify-content: center;
+}
+.bar a {
+  display: block;
+  padding: 12px 16px;
+}
+.bar a[aria-current] {
+  background: var(--white);
+  color: var(--black);
+  text-decoration: none;
+}
+.bar a:hover {
+  background: var(--white);
+  color: var(--black);
+  text-decoration-color: var(--red);
+}
+.bar a:focus-visible {
+  outline-color: var(--red);
+  outline-offset: -4px;
+}
+
+/* ---- The red area with the portrait ---- */
+
+.hero {
+  overflow: hidden;
+  border-bottom: 8px solid var(--black);
+  background: var(--red);
+}
+.hero-inner {
+  position: relative;
+}
+/* The portrait's own background, tiled. It starts a whole number of tiles away from the portrait,
+   so the two line up and the portrait has no visible edge. */
+.hero-inner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: url("../assets/noise.png") 0 100% / calc(64 * var(--px)) repeat;
+  image-rendering: pixelated;
+}
+h1,
+.intro {
+  position: relative;
+  z-index: 1;
+}
+.avatar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: calc(64 * var(--px));
+  height: calc(64 * var(--px));
+}
+
+/* Inner pages: a short band. The portrait drops to 3px per pixel, or 2px on phones. */
+.band {
+  --px: 3px;
+}
+.band .hero-inner {
+  height: 200px;
+  padding-top: 72px;
+}
+.band .hero-inner::before {
+  left: calc(100% - 64 * 12 * var(--px));
+  width: calc(64 * 30 * var(--px));
+}
+.band h1 {
+  font-size: calc(6px * var(--jersey));
+  line-height: 72px;
+}
+.band-addr {
+  position: absolute;
+  z-index: 1;
+  top: 40px;
+  font-size: 24px;
+  line-height: 32px;
+}
+
+/* ---- Home: one screen, two halves ----
+
+   Large windows: text left, portrait right, centred as one group. The top of the name lines up with
+   the top of the hair, and the portrait stands on the bottom edge. The figure fills columns 5 to 59
+   and rows 3 to 64 of its 64x64 image, so 54 and 61 are its real width and height. */
+
+.home {
+  --px: 5px;
+}
+.full {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-block: 32px 0;
+}
+.full .hero-inner::before {
+  top: -2000px;
+  left: calc(20px - (5 + 64 * 10) * var(--px));
+  width: calc(64 * 21 * var(--px));
+}
+.full h1 {
+  margin-top: calc(-1 * var(--px));
+  font-size: calc(var(--px) * var(--jersey));
+  line-height: calc(12 * var(--px));
+}
+.intro {
+  margin-top: 16px;
+  font-size: 24px;
+  line-height: 32px;
+}
+.role {
+  color: var(--white);
+}
+.line {
+  max-width: 30ch;
+  margin-top: 8px;
+}
+/* Stacked: the left shoulder lines up with the left edge of the text */
+.full .avatar {
+  position: relative;
+  max-width: none;
+  margin: calc(24px - 3 * var(--px)) 0 0 calc(-5 * var(--px));
+}
+
+@media (min-width: 384px) {
+  .home {
+    --px: 6px;
+  }
+}
+@media (min-width: 624px) {
+  .home {
+    --px: 8px;
+    --column: 576px;
+  }
+  .full .hero-inner::before {
+    left: calc((5 + 64 * 10) * -1 * var(--px));
+  }
+}
+@media (min-width: 1000px) {
+  .home {
+    --px: 7px;
+    --text: 384px;
+    --column: calc(var(--text) + 64px + 54 * var(--px));
+  }
+  .full {
+    padding-top: 48px;
+  }
+  .full .hero-inner {
+    height: calc(61 * var(--px));
+  }
+  .full .hero-inner::before {
+    left: calc(100% + (5 - 64 * 11) * var(--px));
+    width: calc(64 * 22 * var(--px));
+  }
+  .full h1,
+  .intro {
+    width: var(--text);
+  }
+  .intro {
+    margin-top: 24px;
+  }
+  .full .avatar {
+    position: absolute;
+    right: calc(-5 * var(--px));
+    margin: 0;
+  }
+}
+@media (min-width: 1000px) and (min-height: 592px) {
+  .home {
+    --px: 8px;
+  }
+}
+@media (min-width: 1120px) and (min-height: 714px) {
+  .home {
+    --px: 10px;
+    --text: 480px;
+  }
+}
+@media (min-width: 1360px) and (min-height: 836px) {
+  .home {
+    --px: 12px;
+    --text: 576px;
+  }
+  .intro {
+    font-size: 32px;
+    line-height: 40px;
+  }
+}
+@media (min-width: 1600px) and (min-height: 958px) {
+  .home {
+    --px: 14px;
+    --text: 672px;
+  }
+}
+
+/* ---- The reading area ---- */
+
+main {
+  flex: 1;
+}
+main.column {
+  padding-block: 80px 96px;
+}
+
+.body {
+  max-width: 64ch;
+}
+main > .body {
+  margin-left: var(--gutter);
+}
+.body p + p {
+  margin-top: 16px;
+}
+.body.wide {
+  max-width: none;
+}
+.wide p {
+  max-width: 64ch;
+}
+.body .lead {
+  font-size: 24px;
+  line-height: 32px;
+}
+.wide .lead {
+  max-width: 52ch;
+}
+.facts {
+  color: var(--grey-dark);
+}
+
+/* A section: the heading on the same left edge as the text, its list across the full column */
+.inside {
+  display: grid;
+  grid-template-columns: var(--gutter) minmax(0, 1fr);
+  row-gap: 24px;
+  align-items: baseline;
+  margin-top: 80px;
+}
+.inside h2,
+.inside .next {
+  grid-column: 2;
+}
+.inside .next {
+  margin-top: 8px;
+}
+
+/* The one button shape: a black block */
+.block {
+  display: inline-block;
+  padding: 12px 16px;
+  background: var(--black);
+  color: var(--white);
+}
+.block:hover {
+  background: var(--white);
+  box-shadow: inset 0 0 0 4px var(--black);
+  color: var(--black);
+  text-decoration-color: var(--red);
+}
+.body .next {
+  margin-top: 32px;
+}
+.pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* 48px tall targets that take no extra room in the row */
+.links {
+  display: flex;
+  gap: 24px;
+}
+.links a,
+.contact a,
+.map h2 a {
+  display: inline-block;
+  margin: -12px -8px;
+  padding: 12px 8px;
+}
+.links span {
+  color: var(--grey-dark);
+}
+.wide .links {
+  margin-top: 16px;
+}
+.wide .links a {
+  margin-bottom: 0;
+}
+
+/* Real screenshots, in the avatar's greys. The only images that are not pixel art. */
+.shot {
+  margin-top: 24px;
+  border: 4px solid var(--black);
+}
+.shot:hover {
+  border-color: var(--red);
+}
+.shot img {
+  width: 100%;
+  height: auto;
+  image-rendering: auto;
+}
+
+/* ---- The memory map: the Work list, and the parts of a project ---- */
+
+.map {
+  grid-column: 1 / -1;
+}
+.map > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  row-gap: 8px;
+  margin-left: var(--gutter);
+  padding: 16px 12px;
+  border: 4px solid var(--black);
+}
+.map > li + li {
+  border-top: 0;
+}
+.map h2 {
+  font: 24px/24px var(--mono);
+}
+.map p {
+  grid-column: 1 / -1;
+}
+.map p.facts {
+  margin-top: -8px;
+}
+.addr {
+  position: absolute;
+  top: 16px;
+  left: calc(-4px - var(--gutter));
+  color: var(--grey-dark);
+}
+
+.parts > li {
+  grid-template-columns: 168px minmax(0, 1fr);
+  column-gap: 16px;
+}
+.parts h3 {
+  font-size: 16px;
+}
+.parts p {
+  grid-column: 2;
+}
+
+/* ---- Contact ---- */
+
+.contact {
+  margin-top: 32px;
+}
+.contact div {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+}
+.contact div + div {
+  margin-top: 24px;
+}
+
+/* ---- Resume ---- */
+
+.entry h3 .links {
+  display: inline-flex;
+}
+.entry .dates,
+.entry .links {
+  align-self: baseline;
+}
+.entry .dates {
+  color: var(--grey-dark);
+}
+.points {
+  grid-column: 1 / -1;
+}
+.points li {
+  position: relative;
+  max-width: 66ch;
+  padding-left: 2ch;
+}
+/* A square, drawn with a border so that it also prints */
+.points li::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 0;
+  border: 4px solid var(--black);
+}
+.points li + li {
+  margin-top: 8px;
+}
+.map .points + .facts {
+  margin-top: 0;
+}
+
+/* ---- Footer ---- */
+
+.end {
+  padding-block: 24px;
+  background: var(--black);
+}
+.size {
+  padding-left: var(--gutter);
+  color: var(--grey-mid);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* ---- Small tablets, and laptops with a short window ---- */
+
+@media (max-width: 831px), (max-height: 719px) {
+  .parts > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .parts p {
+    grid-column: 1;
+  }
+}
+
+/* ---- Phones ---- */
+
+@media (max-width: 623px) {
+  .column {
+    padding-inline: 20px;
+  }
+
+  .bar .column {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    padding-inline: 12px;
+  }
+  .bar a {
+    padding-inline: 8px;
+  }
+
+  .band {
+    --px: 2px;
+  }
+  .band .hero-inner {
+    height: 136px;
+  }
+  .band .hero-inner::before {
+    left: calc(100% - 12px - 64 * 12 * var(--px));
+  }
+  .band .avatar {
+    right: 12px;
+  }
+  .band h1 {
+    font-size: calc(3px * var(--jersey));
+    line-height: 40px;
+  }
+
+  main.column {
+    padding-block: 56px 72px;
+  }
+  .inside {
+    row-gap: 16px;
+    margin-top: 56px;
+  }
+  .inside h2,
+  .inside .next {
+    grid-column: 1 / -1;
+  }
+
+  .map > li {
+    padding: 12px;
+  }
+  .map h2 {
+    grid-area: 1 / 1;
+  }
+  .map .addr {
+    position: static;
+    grid-area: 1 / 2;
+  }
+  .links {
+    padding-top: 8px;
+  }
+  .map .links {
+    grid-area: 4 / 1 / auto / -1;
+  }
+  .entry .dates,
+  .entry .links {
+    grid-area: 2 / 1 / auto / -1;
+  }
+
+  .contact div {
+    grid-template-columns: 88px minmax(0, 1fr);
+    align-items: center;
+  }
+  .contact div + div {
+    margin-top: 0;
+  }
+  .contact dt,
+  .contact dd {
+    padding-block: 12px;
+  }
+
+  .size {
+    padding-left: 20px;
+  }
+}
+@media (max-width: 480px) {
+  /* The bar breaks into two even rows */
+  .bar .column {
+    padding-right: 80px;
+  }
+}
+@media (max-width: 479px) {
+  /* Show the first column at a readable size instead of shrinking all of it */
+  .shot img {
+    aspect-ratio: var(--phone-shape);
+    object-fit: cover;
+    object-position: 0 0;
+  }
+}
+@media (max-width: 383px) {
+  .bar .column {
+    padding-left: 8px;
+  }
+  .bar a {
+    padding-inline: 6px;
+  }
+  .band h1 {
+    font-size: calc(2px * var(--jersey));
+    line-height: 32px;
+  }
+}
+@media (max-width: 359px) {
+  .contact div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .contact dt {
+    padding-bottom: 0;
+  }
+}
+
+/* ---- Paper. scripts/finish-build.mjs prints the resume page to the PDF with these rules. ---- */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 11mm 12mm;
+  }
+  .skip,
+  .bar,
+  .hero,
+  .end,
+  .next,
+  .shot {
+    display: none;
+  }
+  .print {
+    display: block;
+  }
+  body {
+    display: block;
+    min-height: 0;
+    background: none;
+    font-size: 8.5pt;
+    line-height: 11.5pt;
+  }
+  main.column {
+    width: auto;
+    margin: 0;
+    padding: 0;
+  }
+  main > .body,
+  .map > li {
+    margin-left: 0;
+  }
+  .body,
+  .wide p,
+  .wide .lead,
+  .points li {
+    max-width: none;
+  }
+  .body p + p {
+    margin-top: 2pt;
+  }
+  .body .lead {
+    margin-top: 6pt;
+    font-size: inherit;
+    line-height: inherit;
+  }
+  .name {
+    font:
+      28pt/24pt "Jersey 10",
+      monospace;
+  }
+  .inside {
+    display: block;
+    margin-top: 8pt;
+  }
+  h2 {
+    margin-bottom: 3pt;
+    border-bottom: 1pt solid var(--black);
+    font-size: 14pt;
+    line-height: 13pt;
+    break-after: avoid;
+  }
+  .map h3 {
+    font-size: inherit;
+    line-height: inherit;
+  }
+  /* Positioned boxes print after everything else, which would scramble the text of the PDF for the
+     software that reads resumes. So nothing on paper is positioned. */
+  .map > li,
+  .points li {
+    position: static;
+  }
+  .map > li {
+    row-gap: 0;
+    padding: 0;
+    border: 0;
+    break-inside: avoid;
+  }
+  .map > li + li {
+    margin-top: 4pt;
+  }
+  .parts > li {
+    grid-template-columns: 80pt minmax(0, 1fr);
+    column-gap: 8pt;
+  }
+  .parts > li + li {
+    margin-top: 0;
+  }
+  .parts p {
+    grid-column: 2;
+  }
+  .map p.facts {
+    margin-top: 0;
+  }
+  .entry .dates,
+  .entry .links {
+    grid-area: auto;
+    padding: 0;
+  }
+  .links {
+    gap: 8pt;
+  }
+  .links a {
+    margin: 0;
+    padding: 0;
+  }
+  a {
+    text-decoration: underline 0.5pt;
+    text-underline-offset: 1.5pt;
+  }
+  .points li + li {
+    margin-top: 0;
+  }
+  .points li {
+    padding-left: 8pt;
+    text-indent: -8pt;
+  }
+  .points li::before {
+    display: inline-block;
+    position: static;
+    margin-right: 5pt;
+    border-width: 1.5pt;
+    vertical-align: 2pt;
+  }
+}

@@ -1,0 +1,33 @@
+---
+import Band from "../components/Band.astro";
+import Page from "../layouts/Page.astro";
+import { author, to } from "../site";
+---
+
+<Page
+  title={`About, ${author}`}
+  description="Final-year B.Tech student in Information Technology who builds tools from scratch."
+  section="About"
+>
+  <Band title="About" address="0x10" />
+  <main id="main" class="column">
+    <div class="body">
+      <p class="lead">
+        I like going down to how things really work: the loop inside an agent, the worktree under a
+        branch, the math behind a pixel.
+      </p>
+      <p>I’m a final-year B.Tech student in Information Technology.</p>
+      <p>I’ve been building for about three years, mostly solo.</p>
+      <p>I write Rust, TypeScript, Python and C.</p>
+      <p>I’m open to product engineering roles.</p>
+      <p class="next pair">
+        <a class="block" href={to("contact/")}>
+          Contact me
+        </a>
+        <a class="block" href={to("resume/")}>
+          Read my resume
+        </a>
+      </p>
+    </div>
+  </main>
+</Page>

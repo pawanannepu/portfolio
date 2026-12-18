@@ -1,0 +1,66 @@
+---
+import "../styles/global.css";
+import avatar from "../assets/avatar.png";
+import jersey from "../assets/fonts/jersey-10.woff2?url";
+import mono from "../assets/fonts/mplus-1-code-500.woff2?url";
+import preview from "../assets/og.png";
+import Bar from "../components/Bar.astro";
+import { author } from "../site";
+
+interface Props {
+  title: string;
+  description: string;
+  /** The entry in the bar that this page belongs to. */
+  section?: string;
+  /** Home fills one screen, and has no footer. */
+  home?: boolean;
+  /** Keeps the page out of search engines. */
+  hidden?: boolean;
+}
+
+const { title, description, section, home = false, hidden = false } = Astro.props;
+const address = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {hidden ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={address} />}
+    <meta name="theme-color" content="#e21e22" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={author} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {!hidden && <meta property="og:url" content={address} />}
+    {/* Link previews only work with a full address */}
+    <meta property="og:image" content={new URL(preview.src, Astro.site)} />
+    <meta property="og:image:width" content={String(preview.width)} />
+    <meta property="og:image:height" content={String(preview.height)} />
+    <meta property="og:image:alt" content={`${author}, with a pixel-art portrait on red.`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href={avatar.src} type="image/png" />
+    <link rel="preload" href={jersey} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={mono} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body class:list={{ home }}>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <Bar {section} />
+    <slot />
+    {!home && (
+      <footer class="end">
+        <p class="column size">
+          This page is <span id="bytes">0</span> bytes, portrait and fonts included.
+        </p>
+      </footer>
+    )}
+    <script>
+      import "../scripts/page";
+    </script>
+  </body>
+</html>

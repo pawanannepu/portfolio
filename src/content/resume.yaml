@@ -1,0 +1,109 @@
+# The public resume. It becomes the Resume page and the PDF.
+#
+# PUBLIC: this file and everything in it is on the open web.
+# Keep the phone number, email, home city and client income out of it.
+# Use plain keyboard characters and the ’ apostrophe only. The fonts have nothing else.
+
+headline: Product Engineer who takes ideas from zero to shipped.
+summary: >-
+  Paid client software, an Android app live on Google Play, and four open-source AI developer tools
+  built solo in TypeScript, Python and Rust. Builds AI coding agents, agent harnesses, sandboxed code
+  execution and evals, plus full-stack apps from React and Next.js frontends to FastAPI and Rust
+  backends, and proves every launch with tests, CI and measured results.
+
+experience:
+  - role: Founder & Engineer
+    company: Metheus Lab
+    dates: Jul 2026 - Nov 2026
+    points:
+      - Founded a software studio and delivered paid client projects for five months
+      - "Delivered Just Convoy, a client’s fleet-tracking app, now live on Google Play: real-time convoy maps, truck navigation, push-to-talk and SOS alerts"
+      - Automated a Shopify agency’s entire product listing and auditing pipeline, so its team no longer had to create and check listings by hand
+    tools: [TypeScript, JavaScript, React, Python, PostgreSQL, Docker, Git, CI/CD]
+
+# Names, links, versions and test counts come from src/content/projects/
+projects:
+  - project: pk
+    title: AI coding agent for the terminal
+    points:
+      - Released an open-source agent harness that built a working expense tracker from one prompt in under 7 minutes for $0.86
+      - Connected 11 LLM providers through only 3 adapters
+      - Blocked network access and writes outside the project by running commands in an OS sandbox, with 4 permission modes on top
+      - Cut the install download 72%, from 104 MB to 29 MB on Apple silicon
+      - Built an eval harness that scores models on 10 coding tasks with hidden checks
+    tools: [TypeScript, Bun, SolidJS, OpenTUI, MCP, GitHub Actions]
+  - project: switchyard
+    title: Rust and Tauri desktop app for parallel coding agents
+    points:
+      - Held typing delay to 25 ms (p95) in a load test of 12 simulated agents
+      - Let Claude Code, Codex and Gemini CLI edit one repository at once without overwriting each other
+      - Kept agents alive through a closed window or app crash by running them in a background process
+    tools: [Rust, Tauri, Tokio, TypeScript, React, Zustand, xterm.js, SQLite]
+  - project: sparkweb
+    title: AI app builder
+    points:
+      - Built a Next.js studio that wrote a 28-file React weather app from one sentence in under 90 seconds
+      - Made broken builds repair themselves by sending the exact errors back for a targeted fix
+      - Streamed the code over SSE into an in-browser WebContainer (Vite + PGlite) that hot-reloads as files land
+    tools:
+      [TypeScript, Next.js, Vercel AI SDK, WebContainers, PGlite, Drizzle ORM, Cloudflare Workers]
+  - project: agentsonair
+    title: Self-hosted AI engineer and pull request reviewer
+    points:
+      - Took a GitHub issue to a tested, reviewed fix in 14 seconds for $0.02 on a sample repository
+      - Caught a hard-coded 100%-off coupon and a NaN pricing bug in a 17-second review of a sample pull request
+      - Ran a LangGraph build, test and review loop in a fresh Docker container or E2B microVM before opening a PR
+    tools: [TypeScript, Python, FastAPI, LangGraph, Next.js, PostgreSQL, Redis, Docker, E2B]
+
+skills:
+  - name: languages
+    items: [TypeScript, JavaScript, Python, Rust, C++, C, SQL]
+  - name: frameworks
+    items:
+      [
+        Node.js,
+        Bun,
+        FastAPI,
+        SQLAlchemy,
+        PostgreSQL,
+        Redis,
+        SQLite,
+        REST APIs,
+        WebSockets,
+        OAuth,
+        React,
+        Next.js,
+        Tailwind CSS,
+        SolidJS,
+        Zustand,
+        TanStack,
+        Tauri,
+        Drizzle ORM,
+      ]
+  - name: AI and agents
+    items: [LLM APIs, Vercel AI SDK, LangGraph, MCP, tool calling, agent sandboxing, evals]
+  - name: tools
+    items:
+      [
+        Git,
+        Docker,
+        E2B,
+        GitHub Actions (CI/CD),
+        Cloudflare Workers,
+        Vitest,
+        Playwright,
+        pytest,
+        Linux,
+      ]
+
+awards:
+  - title: All India Rank 6
+    detail: ByteVerse National-Level Hackathon, NIT Patna (2025)
+  - title: Finalist
+    detail: Hacksagon National-Level Hackathon, ABV-IIITM Gwalior (2025)
+
+education:
+  - school: Madhav Institute of Technology & Science, Gwalior
+    dates: 2023 - 2027
+    degree: B.Tech, Information Technology (AI & Robotics)
+    detail: Data Structures & Algorithms, Operating Systems, DBMS, Computer Networks, Software Engineering

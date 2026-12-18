@@ -1,0 +1,25 @@
+# 171 Python and 134 TypeScript test cases, counted in the source on 19 December 2026
+name: agentsOnAir
+row: 3
+summary: Self-hosted agents that fix GitHub issues and review pull requests.
+page:
+  lead: Give it a GitHub issue. It writes the fix in a sealed sandbox, runs your tests, has a second AI review the result, and opens a pull request.
+  languages: [Python, TypeScript]
+  tests: 300
+  links:
+    demo: https://github.com/pawanannepu/agentsOnAir#demo
+    source: https://github.com/pawanannepu/agentsOnAir
+  shot:
+    file: ../../assets/projects/agentsonair.webp
+    alt: "A running agentsOnAir task: live sandbox output with four passing tests, the spending limit, and the steps finished so far."
+  parts:
+    - name: worker
+      text: "A LangGraph loop: build, test, review, and try again when the review finds a problem. Jobs arrive through Redis."
+    - name: sandbox
+      text: Every task starts in a fresh Docker container or E2B microVM.
+    - name: API
+      text: FastAPI and Postgres. It owns accounts, limits and the GitHub webhook.
+    - name: console
+      text: Next.js. It streams the sandbox terminal live, and you can steer the agent while it runs.
+    - name: limits
+      text: It never pushes to protected branches, stops at your budget, and writes every action to an append-only log.
