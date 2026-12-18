@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>switchyard, by Pawan Kumar Annepu</title>
+<meta name="description" content="Runs coding agents side by side, each in its own git worktree.">
+<meta name="theme-color" content="#e21e22">
+<meta property="og:title" content="switchyard, by Pawan Kumar Annepu">
+<meta property="og:description" content="Runs coding agents side by side, each in its own git worktree.">
+<!-- Link previews need the full address here once the site has a domain -->
+<meta property="og:image" content="assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/avatar.png" type="image/png">
+<link rel="preload" href="assets/fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/mplus-1-code-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<nav class="bar" aria-label="Main">
+  <ul class="column">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="work.html" aria-current="true">Work</a></li>
+    <li><a href="blogs.html">Blogs</a></li>
+    <li><a href="directory.html">Products</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero band">
+  <div class="column hero-inner">
+    <p class="band-addr" aria-hidden="true">0x22</p>
+    <h1>switchyard</h1>
+    <img class="avatar" src="assets/avatar.png" width="64" height="64" alt="">
+  </div>
+</header>
+
+<main class="column">
+  <div class="body wide">
+    <p class="lead">One agent in one terminal is easy. With three, they edit the same files and you lose track of which one is stuck. switchyard fixes both.</p>
+    <p class="facts">Rust, TypeScript. 850+ tests. v0.1.0.</p>
+    <div class="links">
+          <a href="https://pawanannepu.github.io/switchyard/" aria-label="switchyard site">Site</a>
+          <a href="https://github.com/pawanannepu/switchyard/blob/main/docs/media/switchyard-demo.mp4" aria-label="switchyard demo">Demo</a>
+          <a href="https://github.com/pawanannepu/switchyard" aria-label="switchyard source">Source</a>
+    </div>
+    <div class="shot"><img src="assets/switchyard.webp" width="1064" height="732" alt="The switchyard board: two agents are waiting in the Needs you column, one with a question and one for approval, while two more are working."></div>
+  </div>
+
+  <section class="inside" aria-labelledby="inside">
+    <h2 id="inside">How it works</h2>
+    <ul class="map parts">
+      <li>
+        <h3>engine</h3>
+        <p>A Rust daemon. It runs the agents, calls git and keeps history in SQLite. Close the window and the agents keep working.</p>
+      </li>
+      <li>
+        <h3>socket</h3>
+        <p>The app and the engine talk JSON-RPC over a Unix socket that only your user can open. Nothing listens on the network.</p>
+      </li>
+      <li>
+        <h3>worktrees</h3>
+        <p>Each agent gets its own folder and branch, so five of them can edit the same file. Your checkout changes only when you merge.</p>
+      </li>
+      <li>
+        <h3>adapters</h3>
+        <p>Claude Code, Codex, Gemini CLI and OpenCode report their state through their own hooks, and your answers go back the same way.</p>
+      </li>
+      <li>
+        <h3>app</h3>
+        <p>Tauri and React. It only shows what the engine is doing and sends back your decisions.</p>
+      </li>
+    </ul>
+    <p class="body next"><a class="block" href="agentsonair.html">Next: agentsOnAir</a></p>
+  </section>
+</main>
+
+<footer class="end">
+  <p class="column size">This page is <span id="bytes">67,461</span> bytes, portrait and fonts included.</p>
+</footer>
+
+</body>
+</html>

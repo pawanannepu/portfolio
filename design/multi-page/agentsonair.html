@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agentsOnAir, by Pawan Kumar Annepu</title>
+<meta name="description" content="Self-hosted agents that fix GitHub issues and review pull requests.">
+<meta name="theme-color" content="#e21e22">
+<meta property="og:title" content="agentsOnAir, by Pawan Kumar Annepu">
+<meta property="og:description" content="Self-hosted agents that fix GitHub issues and review pull requests.">
+<!-- Link previews need the full address here once the site has a domain -->
+<meta property="og:image" content="assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/avatar.png" type="image/png">
+<link rel="preload" href="assets/fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/mplus-1-code-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<nav class="bar" aria-label="Main">
+  <ul class="column">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="work.html" aria-current="true">Work</a></li>
+    <li><a href="blogs.html">Blogs</a></li>
+    <li><a href="directory.html">Products</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero band">
+  <div class="column hero-inner">
+    <p class="band-addr" aria-hidden="true">0x23</p>
+    <h1>agentsOnAir</h1>
+    <img class="avatar" src="assets/avatar.png" width="64" height="64" alt="">
+  </div>
+</header>
+
+<main class="column">
+  <div class="body wide">
+    <p class="lead">Give it a GitHub issue. It writes the fix in a sealed sandbox, runs your tests, has a second AI review the result, and opens a pull request.</p>
+    <p class="facts">Python, TypeScript. 300+ tests.</p>
+    <div class="links">
+          <a href="https://github.com/pawanannepu/agentsOnAir#demo" aria-label="agentsOnAir demo">Demo</a>
+          <a href="https://github.com/pawanannepu/agentsOnAir" aria-label="agentsOnAir source">Source</a>
+    </div>
+    <div class="shot"><img src="assets/agentsonair.webp" width="1142" height="710" alt="A running agentsOnAir task: live sandbox output with four passing tests, the spending limit, and the steps finished so far."></div>
+  </div>
+
+  <section class="inside" aria-labelledby="inside">
+    <h2 id="inside">How it works</h2>
+    <ul class="map parts">
+      <li>
+        <h3>worker</h3>
+        <p>A LangGraph loop: build, test, review, and try again when the review finds a problem. Jobs arrive through Redis.</p>
+      </li>
+      <li>
+        <h3>sandbox</h3>
+        <p>Every task starts in a fresh Docker container or E2B microVM.</p>
+      </li>
+      <li>
+        <h3>API</h3>
+        <p>FastAPI and Postgres. It owns accounts, limits and the GitHub webhook.</p>
+      </li>
+      <li>
+        <h3>console</h3>
+        <p>Next.js. It streams the sandbox terminal live, and you can steer the agent while it runs.</p>
+      </li>
+      <li>
+        <h3>limits</h3>
+        <p>It never pushes to protected branches, stops at your budget, and writes every action to an append-only log.</p>
+      </li>
+    </ul>
+    <p class="body next"><a class="block" href="sparkweb.html">Next: sparkweb</a></p>
+  </section>
+</main>
+
+<footer class="end">
+  <p class="column size">This page is <span id="bytes">57,210</span> bytes, portrait and fonts included.</p>
+</footer>
+
+</body>
+</html>

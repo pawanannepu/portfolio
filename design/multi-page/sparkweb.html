@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sparkweb, by Pawan Kumar Annepu</title>
+<meta name="description" content="Turns a prompt into a working React and Postgres app you can publish.">
+<meta name="theme-color" content="#e21e22">
+<meta property="og:title" content="sparkweb, by Pawan Kumar Annepu">
+<meta property="og:description" content="Turns a prompt into a working React and Postgres app you can publish.">
+<!-- Link previews need the full address here once the site has a domain -->
+<meta property="og:image" content="assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/avatar.png" type="image/png">
+<link rel="preload" href="assets/fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/mplus-1-code-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<nav class="bar" aria-label="Main">
+  <ul class="column">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="work.html" aria-current="true">Work</a></li>
+    <li><a href="blogs.html">Blogs</a></li>
+    <li><a href="directory.html">Products</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero band">
+  <div class="column hero-inner">
+    <p class="band-addr" aria-hidden="true">0x24</p>
+    <h1>sparkweb</h1>
+    <img class="avatar" src="assets/avatar.png" width="64" height="64" alt="">
+  </div>
+</header>
+
+<main class="column">
+  <div class="body wide">
+    <p class="lead">Describe an app and watch it start running in your browser. Then edit it, publish it, and keep the code.</p>
+    <p class="facts">TypeScript. 690+ tests. Live now.</p>
+    <div class="links">
+          <a href="https://sparkweb-web.vercel.app" aria-label="sparkweb site">Site</a>
+          <a href="https://github.com/pawanannepu/sparkweb" aria-label="sparkweb source">Source</a>
+    </div>
+    <div class="shot"><img src="assets/sparkweb.webp" width="1108" height="540" alt="sparkweb writing a weather app: the list of generated files, a note that it repaired its own build, and the code."></div>
+  </div>
+
+  <section class="inside" aria-labelledby="inside">
+    <h2 id="inside">How it works</h2>
+    <ul class="map parts">
+      <li>
+        <h3>generator</h3>
+        <p>Plans the app first, then streams the code file by file.</p>
+      </li>
+      <li>
+        <h3>runtime</h3>
+        <p>Vite and a Postgres database both run inside the browser tab, so the preview needs no server.</p>
+      </li>
+      <li>
+        <h3>repair</h3>
+        <p>When the build breaks, it reads the error and patches the cause. A loop detector stops it from retrying forever.</p>
+      </li>
+      <li>
+        <h3>history</h3>
+        <p>Every change is a snapshot named by its SHA-256 hash. You can compare, roll back or branch from any of them.</p>
+      </li>
+      <li>
+        <h3>publishing</h3>
+        <p>Builds the snapshot in isolation and serves it from its own subdomain.</p>
+      </li>
+    </ul>
+    <p class="body next"><a class="block" href="pk.html">Next: pk</a></p>
+  </section>
+</main>
+
+<footer class="end">
+  <p class="column size">This page is <span id="bytes">69,759</span> bytes, portrait and fonts included.</p>
+</footer>
+
+</body>
+</html>
