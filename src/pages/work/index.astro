@@ -1,5 +1,5 @@
 ---
-import Band from "../../components/Band.astro";
+import PageHeading from "../../components/PageHeading.astro";
 import ProjectLinks from "../../components/ProjectLinks.astro";
 import Page from "../../layouts/Page.astro";
 import { address, allProjects, facts, path } from "../../projects";
@@ -13,8 +13,8 @@ const projects = await allProjects();
   description="Five projects: a terminal coding agent, a desktop app for running agents, a self-hosted code reviewer, an app builder and a ray tracer."
   section="Work"
 >
-  <Band title="Work" address="0x20" />
   <main id="main" class="column">
+    <PageHeading title="Work" address="0x20" />
     <ol class="map">
       {projects.map((project) => {
         const { name, summary, page } = project.data;

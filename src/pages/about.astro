@@ -1,5 +1,5 @@
 ---
-import Band from "../components/Band.astro";
+import PageHeading from "../components/PageHeading.astro";
 import Page from "../layouts/Page.astro";
 import { author, to } from "../site";
 ---
@@ -9,8 +9,8 @@ import { author, to } from "../site";
   description="Final-year B.Tech student in Information Technology who builds tools from scratch."
   section="About"
 >
-  <Band title="About" address="0x10" />
   <main id="main" class="column">
+    <PageHeading title="About" address="0x10" />
     <div class="body">
       <p class="lead">
         I like going down to how things really work: the loop inside an agent, the worktree under a

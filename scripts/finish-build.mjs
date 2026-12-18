@@ -110,19 +110,19 @@ const gzipped = new Set([".css", ".html", ".js"]);
 const sent = (file, body) => (gzipped.has(extname(file)) ? gzipSync(body).length : body.length);
 const matches = (text, pattern) => [...text.matchAll(pattern)].map((match) => match[1]);
 
-/** Everything a page makes the browser download, the page itself not included. */
-async function downloads(html, pageUrl) {
+/**
+ * Everything a page makes the browser download, the page itself not included. The fonts count
+ * through their preload tags. The noise behind the portrait is only on Home, which has no footer.
+ */
+function downloads(html, pageUrl) {
   const tags = matches(html, /(<(?:link|script|img)\b[^>]*>)/g).filter(
-    (tag) => !tag.startsWith("<link") || /rel="(stylesheet|preload)"/.test(tag),
+    (tag) => !tag.startsWith("<link") || /rel="(stylesheet|preload|icon)"/.test(tag),
   );
-  const found = tags
-    .flatMap((tag) => matches(tag, /\s(?:href|src)="([^"]+)"/g))
-    .map((address) => new URL(address, pageUrl).href);
-  for (const address of found.filter((each) => each.endsWith(".css"))) {
-    const css = await readFile(fileFor(address), "utf8");
-    found.push(...matches(css, /url\(["']?([^"')]+)/g).map((each) => new URL(each, address).href));
-  }
-  return new Set(found);
+  return new Set(
+    tags
+      .flatMap((tag) => matches(tag, /\s(?:href|src)="([^"]+)"/g))
+      .map((address) => new URL(address, pageUrl).href),
+  );
 }
 
 async function writeSizes() {
@@ -134,7 +134,7 @@ async function writeSizes() {
     if (!html.includes(placeholder)) continue;
 
     let bytes = 0;
-    for (const address of await downloads(html, `http://localhost${base}`)) {
+    for (const address of downloads(html, `http://localhost${base}`)) {
       const asset = fileFor(address);
       bytes += sent(asset, await readFile(asset));
     }

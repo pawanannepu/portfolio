@@ -1,6 +1,6 @@
 ---
 import { getEntries, getEntry } from "astro:content";
-import Band from "../components/Band.astro";
+import PageHeading from "../components/PageHeading.astro";
 import ProjectLinks from "../components/ProjectLinks.astro";
 import Page from "../layouts/Page.astro";
 import { facts, isPublic } from "../projects";
@@ -23,8 +23,8 @@ const addresses = [home, ...profiles.filter(({ name }) => name !== "Reddit").map
 ---
 
 <Page title={`Resume, ${author}`} description={resume.headline} section="About">
-  <Band title="Resume" address="0x11" />
   <main id="main" class="column">
+    <PageHeading title="Resume" address="0x11" />
     <div class="body wide">
       <div class="print">
         <p class="name">{author}</p>

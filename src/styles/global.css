@@ -147,8 +147,20 @@ a:focus-visible {
 }
 
 .bar {
+  position: relative;
   background: var(--black);
   color: var(--white);
+}
+/* The red line. It lies over the top of the page below, so it moves nothing on Home. */
+.bar::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  right: 0;
+  left: 0;
+  height: 8px;
+  background: var(--red);
 }
 .bar ul {
   display: flex;
@@ -157,6 +169,13 @@ a:focus-visible {
 .bar a {
   display: block;
   padding: 12px 16px;
+}
+/* 32x32 pixels shown at 32px, so every one is a whole number of screen pixels */
+.bar .me {
+  position: absolute;
+  top: 0;
+  left: 8px;
+  padding: 8px;
 }
 .bar a[aria-current] {
   background: var(--white);
@@ -173,7 +192,7 @@ a:focus-visible {
   outline-offset: -4px;
 }
 
-/* ---- The red area with the portrait ---- */
+/* ---- The red area with the portrait, on Home ---- */
 
 .hero {
   overflow: hidden;
@@ -204,30 +223,6 @@ h1,
   bottom: 0;
   width: calc(64 * var(--px));
   height: calc(64 * var(--px));
-}
-
-/* Inner pages: a short band. The portrait drops to 3px per pixel, or 2px on phones. */
-.band {
-  --px: 3px;
-}
-.band .hero-inner {
-  height: 200px;
-  padding-top: 72px;
-}
-.band .hero-inner::before {
-  left: calc(100% - 64 * 12 * var(--px));
-  width: calc(64 * 30 * var(--px));
-}
-.band h1 {
-  font-size: calc(6px * var(--jersey));
-  line-height: 72px;
-}
-.band-addr {
-  position: absolute;
-  z-index: 1;
-  top: 40px;
-  font-size: 24px;
-  line-height: 32px;
 }
 
 /* ---- Home: one screen, two halves ----
@@ -352,7 +347,18 @@ main {
   flex: 1;
 }
 main.column {
-  padding-block: 80px 96px;
+  padding-block: 48px 96px;
+}
+
+/* The hex address and the page name, on the same left edge as the text */
+.heading {
+  margin: 0 0 40px var(--gutter);
+  color: var(--grey-dark);
+}
+.heading h1 {
+  color: var(--black);
+  font-size: calc(5px * var(--jersey));
+  line-height: 64px;
 }
 
 .body {
@@ -578,34 +584,33 @@ main > .body {
     padding-inline: 20px;
   }
 
+  /* The avatar and the menu share one line. The links move closer as the phone gets narrower. */
+  .bar {
+    display: flex;
+    padding-left: 4px;
+  }
+  .bar .me {
+    position: static;
+    padding-inline: 4px;
+  }
   .bar .column {
     flex-wrap: wrap;
     justify-content: flex-start;
-    padding-inline: 12px;
+    padding-inline: 0;
   }
-  .bar a {
+  .bar li a {
     padding-inline: 8px;
   }
 
-  .band {
-    --px: 2px;
-  }
-  .band .hero-inner {
-    height: 136px;
-  }
-  .band .hero-inner::before {
-    left: calc(100% - 12px - 64 * 12 * var(--px));
-  }
-  .band .avatar {
-    right: 12px;
-  }
-  .band h1 {
-    font-size: calc(3px * var(--jersey));
-    line-height: 40px;
-  }
-
   main.column {
-    padding-block: 56px 72px;
+    padding-block: 40px 72px;
+  }
+  .heading {
+    margin-bottom: 24px;
+  }
+  .heading h1 {
+    font-size: calc(4px * var(--jersey));
+    line-height: 48px;
   }
   .inside {
     row-gap: 16px;
@@ -653,10 +658,9 @@ main > .body {
     padding-left: 20px;
   }
 }
-@media (max-width: 480px) {
-  /* The bar breaks into two even rows */
-  .bar .column {
-    padding-right: 80px;
+@media (max-width: 411px) {
+  .bar li a {
+    padding-inline: 6px;
   }
 }
 @media (max-width: 479px) {
@@ -668,18 +672,20 @@ main > .body {
   }
 }
 @media (max-width: 383px) {
-  .bar .column {
-    padding-left: 8px;
-  }
-  .bar a {
-    padding-inline: 6px;
-  }
-  .band h1 {
-    font-size: calc(2px * var(--jersey));
-    line-height: 32px;
+  .bar li a {
+    padding-inline: 4px;
   }
 }
 @media (max-width: 359px) {
+  .bar {
+    padding-left: 0;
+    font-size: 14px; /* 7px to a letter, so six links fit beside the avatar at 320px */
+  }
+  /* The longest name, agentsOnAir, still fits on one line */
+  .heading h1 {
+    font-size: calc(3px * var(--jersey));
+    line-height: 40px;
+  }
   .contact div {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -697,7 +703,7 @@ main > .body {
   }
   .skip,
   .bar,
-  .hero,
+  .heading,
   .end,
   .next,
   .shot {

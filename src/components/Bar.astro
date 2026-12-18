@@ -1,5 +1,6 @@
 ---
-import { to } from "../site";
+import avatar from "../assets/avatar-small.png";
+import { author, to } from "../site";
 
 interface Props {
   section?: string | undefined;
@@ -23,6 +24,9 @@ const current = ({ name, href }: (typeof entries)[number]) =>
 ---
 
 <nav class="bar" aria-label="Main">
+  <a class="me" href={to("")}>
+    <img src={avatar.src} width="32" height="32" alt={`${author}, home page`} />
+  </a>
   <ul class="column">
     {entries.map((entry) => (
       <li>

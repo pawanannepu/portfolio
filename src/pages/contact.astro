@@ -1,12 +1,12 @@
 ---
-import Band from "../components/Band.astro";
+import PageHeading from "../components/PageHeading.astro";
 import Page from "../layouts/Page.astro";
 import { author, profiles, shortUrl } from "../site";
 ---
 
 <Page title={`Contact, ${author}`} description={`How to reach ${author}.`} section="Contact">
-  <Band title="Contact" address="0x50" />
   <main id="main" class="column">
+    <PageHeading title="Contact" address="0x50" />
     <div class="body">
       <p class="lead">I’m open to product engineering roles. Message me on LinkedIn.</p>
       <dl class="contact">

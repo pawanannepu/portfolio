@@ -1,0 +1,14 @@
+---
+interface Props {
+  title: string;
+  /** First digit: the section. Second digit: the row in it. Screen readers skip it. */
+  address: string;
+}
+
+const { title, address } = Astro.props;
+---
+
+<header class="heading">
+  <p aria-hidden="true">{address}</p>
+  <h1>{title}</h1>
+</header>
