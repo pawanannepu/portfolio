@@ -1,0 +1,5 @@
+dist/
+.astro/
+design/
+docs/
+package-lock.json

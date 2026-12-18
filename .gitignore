@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.env
+.env.*
+*.log
+
+# The private resume files stay off the web. The public one is built from src/data/resume.yaml.
+*.pdf
+*.docx
