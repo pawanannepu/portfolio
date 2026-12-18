@@ -38,7 +38,7 @@ The useful question is which projects people open. The footer shows visitors the
 
 ## Decision
 
-**Chosen option**: Option 1, called with `navigator.sendBeacon` from `src/scripts/page.ts`.
+**Chosen option**: Option 1, called with `navigator.sendBeacon` from `src/scripts/count.ts`. The page only loads that file once there is a site code.
 
 **Cookies and consent**: the site stores nothing on the device and sends no name or identifier, so it shows no cookie banner. It respects Global Privacy Control, a browser setting that asks sites not to track.
 
@@ -59,13 +59,15 @@ GoatCounter documents its `/count` address for custom code, so its own script is
 
 1. Send a count for each page view, satisfies **AC-1**, **AC-3**, **AC-5**
 2. Send an event for each outside link and for the resume download, satisfies **AC-2**
-3. Count only the site's own files in the footer, satisfies **AC-4**
+3. Work out the footer number during the build, from every file the page loads, satisfies **AC-4**
 
 ## Consequences
 
 **Positive**: switching to another service changes one function.
 
 **Negative / tradeoffs**: visitors who block GoatCounter are not counted, so the numbers are a low estimate.
+
+**Neutral**: the design measured the footer number in the browser. Browsers leave out files they already have, so that number shrank after the first page. The build now works it out from the real files.
 
 ## Follow-up
 

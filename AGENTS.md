@@ -48,7 +48,7 @@ Stored in `docs/specs/`. Format: `docs/specs/NNNN-title.md`. The plan is in `doc
 
 ## Rules
 
-- **The look is settled.** `design/DESIGN.md` has the rules and `design/multi-page/` is the reference. Do not edit `design/`. The site differs from it on purpose in four places: the Products heading has the normal size, the About page has a resume button, black buttons turn white on hover (black on red is below WCAG AA at 16px), and the footer keeps the build's number when the browser hides a file size.
+- **The look is settled.** `design/DESIGN.md` has the rules and `design/multi-page/` is the reference. Do not edit `design/`. The site differs from it on purpose in four places: the Products heading has the normal size, the About page has a resume button, black buttons turn white on hover (black on red is below WCAG AA at 16px), and the footer number comes from the build, since browsers leave out files they already have.
 - **Pixel art reaches the browser untouched.** Use a plain `<img src={file.src}>`. No image component, no resizing, no inlining.
 - **`--px` is the unit.** Sizes around the portrait are whole multiples of it. The noise behind the portrait is measured from the same box, so they move together.
 - **No half pixels.** Keep the `round(down, …)` margin on `.column`. Jersey 10 only uses sizes where one font pixel is a whole number of screen pixels.

@@ -5,7 +5,7 @@ import jersey from "../assets/fonts/jersey-10.woff2?url";
 import mono from "../assets/fonts/mplus-1-code-500.woff2?url";
 import preview from "../assets/og.png";
 import Bar from "../components/Bar.astro";
-import { author } from "../site";
+import { author, goatcounterCode } from "../site";
 
 interface Props {
   title: string;
@@ -54,13 +54,14 @@ const address = new URL(Astro.url.pathname, Astro.site);
     <slot />
     {!home && (
       <footer class="end">
+        {/* scripts/finish-build.mjs replaces the 0 */}
         <p class="column size">
           This page is <span id="bytes">0</span> bytes, portrait and fonts included.
         </p>
       </footer>
     )}
-    <script>
-      import "../scripts/page";
-    </script>
+    {goatcounterCode && <script>
+      import "../scripts/count";
+    </script>}
   </body>
 </html>
