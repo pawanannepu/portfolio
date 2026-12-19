@@ -5,7 +5,7 @@
 
 ## Summary
 
-Past work is split into six sections: Experience, Products, Open source, Research, Writing and Books. Each has one small text file with a list of entries, and every entry has the same format. Adding one means copying an entry. Products that deserve more have a second file that fills a page of their own.
+Past work is split into five sections: Experience, Products, Research, Blogs and Books. (Open source was a sixth, and was taken out for now while it was empty.) Each has one small text file with a list of entries, and every entry has the same format. Adding one means copying an entry. Products that deserve more have a second file that fills a page of their own.
 
 ## Context
 
@@ -17,7 +17,7 @@ The first version had one file per project, made for a single Work page. The sit
 - **AC-2**: Hex addresses follow from the order, and are never typed.
 - **AC-3**: Every entry on every section page has the same layout.
 - **AC-4**: A missing or misspelled field stops the build, with a message that names the file.
-- **AC-5**: A section without entries shows its heading and nothing else.
+- **AC-5**: A section without entries shows its heading, the line that says what it is for, and nothing else.
 
 ## Options considered
 
@@ -46,13 +46,14 @@ The content is small, has one editor and belongs in git next to the code. The sc
 
 ## Feature design
 
-**A section**: `name`, `row` (its place in the index on About), `about` (its line in the index) and `entries`.
+**A section**: `name`, `row` (its place in the index on About), `about` (its line in the index, and under its own heading) and `entries`.
 
 **An entry**
 
 | Field | Meaning |
 |---|---|
-| `title`, `text` | Required. For a role, the title is the role and the company |
+| `title`, `text` | Required. For a role, the title is the role |
+| `company` | For a role: the `name` of the company, and its `site` if it has one. It follows the title, as a link |
 | `dates` | Shown on the right |
 | `live`, `source` | Links. Leave out the ones that do not exist |
 | `openSource` | Shows the small "open source" tag |
@@ -69,13 +70,13 @@ The content is small, has one editor and belongs in git next to the code. The sc
 | Facts line | `languages`, `tests` and `status`, joined in `src/sections.ts` |
 | "Next" link | The next product with a page. The last one links to the first |
 | Screenshot size | Read from the image file |
-| Profile links | `profiles` in `src/site.ts` |
+| Profile links | `src/profiles.ts` |
 
-**Rules that always hold**: `tests` is rounded down, so the page never claims too much. The resume is `0x07`, after the six sections.
+**Rules that always hold**: `tests` is rounded down, so the page never claims too much. The resume is `0x06`, after the five sections.
 
 ## Build plan
 
-1. Write the schema and the six section files, satisfies **AC-1**, **AC-4**
+1. Write the schema and the section files, satisfies **AC-1**, **AC-4**
 2. Work out addresses, facts and order in `src/sections.ts`, satisfies **AC-1**, **AC-2**
 3. Build one page template and one entry list for all sections, satisfies **AC-3**, **AC-5**
 4. Build one template for all product pages, satisfies **AC-1**

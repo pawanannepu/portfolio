@@ -56,12 +56,12 @@ Astro adds structure without adding weight: a page is about 14 KB with the portr
 | Page | Address |
 |---|---|
 | Home | `/` |
-| In the bar: About, Experience, Products, Writing, Contact | `/about/`, `/experience/`, `/products/`, `/writing/`, `/contact/` |
-| From the index on About: Open source, Research, Books | `/open-source/`, `/research/`, `/books/` |
+| About and Contact | `/about/`, `/contact/` |
+| The sections: Experience, Products, Research, Blogs, Books | `/experience/`, `/products/`, `/research/`, `/blogs/`, `/books/` |
 | A product | `/products/<product>/` |
 | Resume | `/resume/` |
 
-The older addresses `/work/`, `/work/<project>/` and `/blogs/` forward to the new pages. They sit at the top of https://pawanannepu.com, and the first address, `pawanannepu.github.io/portfolio/`, forwards there. `site` and `base` in `astro.config.mjs` are the only place that says so.
+The older addresses `/work/`, `/work/<project>/` and `/writing/` forward to the new pages. They sit at the top of https://pawanannepu.com, and the first address, `pawanannepu.github.io/portfolio/`, forwards there. `site` and `base` in `astro.config.mjs` are the only place that says so.
 
 ## Consequences
 
@@ -71,7 +71,6 @@ The older addresses `/work/`, `/work/<project>/` and `/blogs/` forward to the ne
 
 **Negative / tradeoffs**
 - GitHub Pages does not allow custom response headers, and it sets its own short cache time.
-- The build needs Google Chrome, to print the resume. See [0003](0003-resume.md).
 
 **Neutral**
 - Astro's image tools are switched off on purpose, so no image is ever changed.

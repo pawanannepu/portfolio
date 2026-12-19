@@ -13,20 +13,13 @@ export const jobTitles = [
   "Product Developer",
 ] as const;
 
-export const profiles = [
-  { name: "LinkedIn", url: "https://linkedin.com/in/pawanannepu" },
-  { name: "GitHub", url: "https://github.com/pawanannepu" },
-  { name: "X", url: "https://x.com/pawanannepu" },
-  { name: "Reddit", url: "https://www.reddit.com/user/pawanannepu/" },
-];
-
 /**
  * The GoatCounter site code, the CODE in https://CODE.goatcounter.com.
  * While it is empty, the site sends nothing. See docs/specs/0005-visitor-analytics.md.
  */
 export const goatcounterCode: string = "";
 
-/** The name of the PDF that scripts/finish-build.mjs prints from the resume page. */
+/** The name of the resume when it is downloaded. src/resume.ts says which file it is. */
 export const resumeFile = "Pawan-Kumar-Annepu-Resume.pdf";
 
 /** An address inside this site, such as to("work/pk/"). It adds the base path. */

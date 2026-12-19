@@ -1,24 +1,38 @@
 ---
 import PageHeading from "../components/PageHeading.astro";
+import Typed from "../components/Typed.astro";
 import Page from "../layouts/Page.astro";
-import { author, profiles, shortUrl } from "../site";
+import { profiles, username } from "../profiles";
+import { author } from "../site";
+
+const names = profiles.map(({ name }) => name);
 ---
 
 <Page title={`Contact, ${author}`} description={`How to reach ${author}.`} section="Contact">
   <main id="main" class="column">
     <PageHeading title="Contact" address="0x50" />
     <div class="body">
-      <p class="lead">I’m open to product engineering roles. Message me on LinkedIn.</p>
-      <dl class="contact">
-        {profiles.map(({ name, url }) => (
-          <div>
-            <dt>{name}</dt>
-            <dd>
-              <a href={url}>{shortUrl(url)}</a>
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <p class="lead">
+        I’m open to product engineering roles.
+        <span class="one-line">
+          Message me on <br class="small" />
+          <Typed words={names} />.
+        </span>
+      </p>
+      <p>My username is {username} everywhere.</p>
     </div>
+    <ul class="profiles">
+      {profiles.map(({ name, url, icon }) => (
+        <li>
+          <a href={url} target="_blank" rel="me noopener">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+              <path d={icon} />
+            </svg>
+            <span>{name}</span>
+            <span class="unseen">(opens in a new tab)</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </main>
 </Page>

@@ -6,6 +6,7 @@ dist/
 .env.*
 *.log
 
-# The private resume files stay off the web. The public one is built from src/data/resume.yaml.
+# Private files stay off the web. The one exception is the resume that the site shows on purpose.
 *.pdf
 *.docx
+!/cv/Pawan_Kumar_Annepu_Resume(LTS).pdf

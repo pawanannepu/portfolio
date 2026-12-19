@@ -12,14 +12,14 @@ export default defineConfig({
   base,
   trailingSlash: "always",
 
-  // Addresses from before Work became Experience and Products, and Blogs became Writing
+  // Addresses from before Work became Experience and Products, and while Blogs was called Writing
   redirects: {
     "/work": `${base}products/`,
     "/work/pk": `${base}products/pk/`,
     "/work/switchyard": `${base}products/switchyard/`,
     "/work/agentsonair": `${base}products/agentsonair/`,
     "/work/sparkweb": `${base}products/sparkweb/`,
-    "/blogs": `${base}writing/`,
+    "/writing": `${base}blogs/`,
   },
 
   integrations: [sitemap()],

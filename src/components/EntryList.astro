@@ -10,29 +10,45 @@ const { section } = Astro.props;
 ---
 
 <ol class="map">
-  {section.data.entries.map(({ title, text, dates, live, source, openSource, page }, i) => (
-    <li>
-      <span class="addr" aria-hidden="true">
-        {entryAddress(section, i)}
-      </span>
-      <h2>{page ? <a href={to(`products/${page.id}/`)}>{title}</a> : title}</h2>
-      {(dates || openSource || live || source) && (
-        <div class="links">
-          {dates && <span>{dates}</span>}
-          {openSource && <span class="tag">open source</span>}
-          {live && (
-            <a href={live} aria-label={`${title} live`}>
-              Live
-            </a>
+  {section.data.entries.map(
+    ({ title, company, text, dates, live, source, openSource, page }, i) => (
+      <li>
+        <span class="addr" aria-hidden="true">
+          {entryAddress(section, i)}
+        </span>
+        <h2>
+          {page ? <a href={to(`products/${page.id}/`)}>{title}</a> : title}
+          {company && (
+            <>
+              ,{" "}
+              {company.site ? (
+                <a class="company" href={company.site}>
+                  {company.name}
+                </a>
+              ) : (
+                company.name
+              )}
+            </>
           )}
-          {source && (
-            <a href={source} aria-label={`${title} source`}>
-              Source
-            </a>
-          )}
-        </div>
-      )}
-      <p>{text}</p>
-    </li>
-  ))}
+        </h2>
+        {(dates || openSource || live || source) && (
+          <div class="links">
+            {dates && <span>{dates}</span>}
+            {openSource && <span class="tag">open source</span>}
+            {live && (
+              <a href={live} aria-label={`${title} live`}>
+                Live
+              </a>
+            )}
+            {source && (
+              <a href={source} aria-label={`${title} source`}>
+                Source
+              </a>
+            )}
+          </div>
+        )}
+        <p>{text}</p>
+      </li>
+    ),
+  )}
 </ol>

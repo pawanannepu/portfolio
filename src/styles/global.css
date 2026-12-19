@@ -112,7 +112,8 @@ a:hover {
   color: var(--white);
   text-decoration-color: var(--black);
 }
-a:focus-visible {
+a:focus-visible,
+button:focus-visible {
   outline: 4px solid var(--black);
   outline-offset: 4px;
 }
@@ -122,11 +123,6 @@ a:focus-visible {
   margin-inline: auto;
   /* Centred, but never on a half pixel */
   margin-left: round(down, calc((100% - var(--column)) / 2), 1px);
-}
-
-/* Only on paper */
-.print {
-  display: none;
 }
 
 /* ---- The bar: the same on every page. The current page is the solid block. ---- */
@@ -162,13 +158,16 @@ a:focus-visible {
   height: 8px;
   background: var(--red);
 }
+/* Centred, but never on a half pixel: the links take up an even number of pixels */
 .bar ul {
   display: flex;
   justify-content: center;
+  width: round(down, 100%, 2px);
 }
 .bar a {
   display: block;
   padding: 12px 16px;
+  white-space: nowrap;
 }
 /* 32x32 pixels shown at 32px, so every one is a whole number of screen pixels */
 .bar .me {
@@ -190,6 +189,41 @@ a:focus-visible {
 .bar a:focus-visible {
   outline-color: var(--red);
   outline-offset: -4px;
+}
+
+/* The eight links take 672px. Narrower windows put them beside the avatar, closer together. */
+@media (max-width: 799px) {
+  .bar {
+    display: flex;
+    align-items: center;
+    padding-left: 4px;
+  }
+  .bar .me {
+    position: static;
+    padding-inline: 4px;
+  }
+  .bar ul {
+    width: round(down, calc(100% - 40px), 2px); /* the avatar takes 40px */
+  }
+  .bar li a {
+    padding-inline: 8px;
+  }
+}
+/* Two lines: Home to Products, then Research to Contact. The width keeps Research off the first. */
+@media (max-width: 599px) {
+  .bar ul {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    max-width: 344px;
+  }
+  .bar li a {
+    padding-block: 10px;
+  }
+}
+@media (max-width: 335px) {
+  .bar li a {
+    padding-inline: 6px;
+  }
 }
 
 /* ---- The red area with the portrait, on Home ---- */
@@ -281,8 +315,22 @@ h1,
   line-height: 32px;
 }
 .role {
-  position: relative;
   color: var(--white);
+}
+/* Holds a src/components/Typed.astro. It never wraps, so the page below it never moves. */
+.one-line {
+  display: block;
+  position: relative;
+  white-space: nowrap;
+}
+/* A line break for small phones only */
+br.small {
+  display: none;
+}
+@media (max-width: 389px) {
+  br.small {
+    display: inline;
+  }
 }
 /* Read aloud, but not shown */
 .unseen {
@@ -293,12 +341,12 @@ h1,
   clip-path: inset(50%);
   white-space: nowrap;
 }
-/* A solid block, one letter wide. src/scripts/titles.ts shows and moves it. */
+/* A solid block, one letter wide. src/scripts/typing.ts shows and moves it. */
 .cursor {
   display: inline-block;
   width: 1ch;
   height: 1em;
-  background: var(--white);
+  background: currentColor;
   vertical-align: -0.25em;
 }
 .cursor[hidden] {
@@ -463,6 +511,17 @@ main > .body {
   background: var(--black);
   color: var(--white);
 }
+button.block {
+  border: 0;
+  font: inherit;
+  text-decoration: underline 4px var(--red);
+  text-underline-offset: 4px;
+  text-decoration-skip-ink: none;
+  cursor: pointer;
+}
+.block[hidden] {
+  display: none;
+}
 .block:hover {
   background: var(--white);
   box-shadow: inset 0 0 0 4px var(--black);
@@ -484,7 +543,6 @@ main > .body {
   gap: 24px;
 }
 .links a,
-.contact a,
 .map h2 a {
   display: inline-block;
   margin: -12px -8px;
@@ -541,6 +599,12 @@ main > .body {
 .map h2 {
   font: 24px/24px var(--mono);
 }
+/* It may start the second line of a title, so its block must not reach up over the first */
+.map h2 .company {
+  margin: 0 -4px -5px;
+  padding: 0 4px 5px;
+  outline-offset: 0;
+}
 .map p {
   grid-column: 1 / -1;
 }
@@ -554,20 +618,54 @@ main > .body {
   color: var(--grey-dark);
 }
 
-/* The index on About. The link covers its whole row. */
-.body + .index {
+/* The index on About. The link covers its whole row, so the whole row turns black. */
+.body + .map {
   margin-top: 40px;
 }
 .index > li {
-  grid-template-columns: 120px minmax(0, 1fr);
+  grid-template-columns: 168px minmax(0, 1fr) auto;
+  column-gap: 16px;
+  align-items: baseline;
+  padding-block: 20px 17px; /* the small text hangs 3px lower than the names */
+}
+.index a,
+.index .go {
+  font-size: 24px;
+  line-height: 24px;
+}
+.index a {
+  justify-self: start;
 }
 .index p {
   grid-column: 2;
+}
+.index .addr {
+  top: 23px;
+}
+.index > li:hover,
+.index > li:has(a:focus-visible) {
+  background: var(--black);
+  color: var(--white);
+}
+.index > li:hover .addr,
+.index > li:has(a:focus-visible) .addr {
+  color: var(--black);
+}
+.index a:hover {
+  background: none;
+  text-decoration-color: var(--red);
+}
+.index a:focus-visible {
+  outline: 0;
 }
 .index a::after {
   content: "";
   position: absolute;
   inset: 0;
+}
+.index a:focus-visible::after {
+  outline: 4px solid var(--red);
+  outline-offset: -4px;
 }
 
 .parts > li {
@@ -581,52 +679,104 @@ main > .body {
   grid-column: 2;
 }
 
-/* ---- Contact ---- */
+/* ---- Contact: one block for each profile. All of it is the link, and it turns black. ---- */
 
-.contact {
-  margin-top: 32px;
-}
-.contact div {
+.profiles {
   display: grid;
-  grid-template-columns: 112px minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 40px 0 0 var(--gutter);
+  /* The blocks share their borders */
+  padding: 4px 0 0 4px;
 }
-.contact div + div {
-  margin-top: 24px;
-}
-
-/* ---- Resume ---- */
-
-.entry h3 .links {
-  display: inline-flex;
-}
-.entry .dates,
-.entry .links {
-  align-self: baseline;
-}
-.entry .dates {
-  color: var(--grey-dark);
-}
-.points {
-  grid-column: 1 / -1;
-}
-.points li {
-  position: relative;
-  max-width: 66ch;
-  padding-left: 2ch;
-}
-/* A square, drawn with a border so that it also prints */
-.points li::before {
-  content: "";
-  position: absolute;
-  top: 8px;
-  left: 0;
+.profiles li {
+  margin: -4px 0 0 -4px;
   border: 4px solid var(--black);
 }
-.points li + li {
-  margin-top: 8px;
+.profiles a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 12px;
+  text-decoration: none;
 }
-.map .points + .facts {
-  margin-top: 0;
+.profiles svg {
+  flex: none;
+  fill: currentColor;
+}
+/* The same underline as every link, under the name only */
+.profiles span {
+  text-decoration: underline 4px var(--red);
+  text-underline-offset: 4px;
+  text-decoration-skip-ink: none;
+}
+.profiles a:focus-visible {
+  background: var(--black);
+  color: var(--white);
+  outline-color: var(--red);
+  outline-offset: -4px;
+}
+
+/* ---- Resume: the pages of the PDF, as wide as the window allows ---- */
+
+/* On the body, so that the footer keeps the same left edge */
+body:has(.paper) {
+  --gutter: 0px;
+}
+@media (min-width: 624px) {
+  body:has(.paper) {
+    --column: min(960px, 100% - 64px);
+  }
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+.top .heading {
+  margin: 0;
+}
+.top .pair {
+  margin-left: auto;
+}
+.sheet {
+  position: relative;
+  border: 4px solid var(--black);
+  background: #fff;
+}
+.sheet + .sheet {
+  margin-top: 24px;
+}
+.sheet img {
+  width: 100%;
+  height: auto;
+  image-rendering: auto;
+}
+.sheet svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sheet text {
+  fill: transparent;
+  white-space: pre;
+}
+.sheet rect {
+  fill: transparent;
+}
+.sheet a:hover rect {
+  fill: var(--red);
+  fill-opacity: 0.25;
+}
+.sheet a:focus-visible {
+  outline: 0;
+}
+.sheet a:focus-visible rect {
+  stroke: var(--black);
+  stroke-width: 2px;
 }
 
 /* ---- Footer ---- */
@@ -651,6 +801,16 @@ main > .body {
   .parts p {
     grid-column: 1;
   }
+  .index > li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-block: 16px;
+  }
+  .index p {
+    grid-area: 2 / 1;
+  }
+  .index .addr {
+    top: 19px;
+  }
 }
 
 /* ---- Phones ---- */
@@ -659,23 +819,8 @@ main > .body {
   .column {
     padding-inline: 20px;
   }
-
-  /* The avatar and the menu share one line. The links move closer as the phone gets narrower. */
-  .bar {
-    display: flex;
-    padding-left: 4px;
-  }
-  .bar .me {
-    position: static;
-    padding-inline: 4px;
-  }
-  .bar .column {
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    padding-inline: 0;
-  }
-  .bar li a {
-    padding-inline: 8px;
+  .top {
+    margin-bottom: 24px;
   }
 
   main.column {
@@ -687,6 +832,18 @@ main > .body {
   .heading h1 {
     font-size: calc(4px * var(--jersey));
     line-height: 48px;
+  }
+  /* A smaller heading and tighter buttons, so that they fit on one line */
+  .top .heading h1 {
+    font-size: calc(3px * var(--jersey));
+    line-height: 40px;
+  }
+  .top,
+  .top .pair {
+    gap: 8px;
+  }
+  .top .block {
+    padding-inline: 12px;
   }
   .inside {
     row-gap: 16px;
@@ -713,59 +870,23 @@ main > .body {
   .map .links {
     grid-area: 3 / 1 / auto / -1;
   }
-  .index > li {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
+  /* The address takes the place of the arrow */
   .index a {
     grid-area: 1 / 1;
-    justify-self: start;
   }
   .index p {
     grid-column: 1 / -1;
   }
-  .entry .dates,
-  .entry .links {
-    grid-area: 2 / 1 / auto / -1;
+  .index .go {
+    display: none;
   }
-
-  .contact div {
-    grid-template-columns: 88px minmax(0, 1fr);
-    align-items: center;
-  }
-  .contact div + div {
-    margin-top: 0;
-  }
-  .contact dt,
-  .contact dd {
-    padding-block: 12px;
+  .index > li:hover .addr,
+  .index > li:has(a:focus-visible) .addr {
+    color: var(--white);
   }
 
   .size {
     padding-left: 20px;
-  }
-}
-/* Six links and the avatar on one line, down to 320px. Letters are 8, 7 or 6px wide. */
-@media (max-width: 467px) {
-  .bar li a {
-    padding-inline: 4px;
-  }
-}
-@media (max-width: 419px) {
-  .bar {
-    font-size: 14px;
-  }
-  .bar li a {
-    padding-inline: 6px;
-  }
-}
-@media (max-width: 402px) {
-  .bar li a {
-    padding-inline: 4px;
-  }
-}
-@media (max-width: 378px) {
-  .bar li a {
-    padding-inline: 2px;
   }
 }
 @media (max-width: 479px) {
@@ -777,147 +898,26 @@ main > .body {
   }
 }
 @media (max-width: 359px) {
-  .bar {
-    padding-left: 0;
-    font-size: 12px;
+  .profiles {
+    grid-template-columns: minmax(0, 1fr);
   }
   /* The longest name, agentsOnAir, still fits on one line */
   .heading h1 {
     font-size: calc(3px * var(--jersey));
     line-height: 40px;
   }
-  .contact div {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .contact dt {
-    padding-bottom: 0;
-  }
 }
 
-/* ---- Paper. scripts/finish-build.mjs prints the resume page to the PDF with these rules. ---- */
+/* ---- Paper: the resume prints as the PDF does, without the page around it ---- */
 
 @media print {
-  @page {
-    size: A4;
-    margin: 11mm 12mm;
-  }
   .skip,
   .bar,
-  .heading,
   .end,
-  .next,
-  .shot {
+  .top {
     display: none;
   }
-  .print {
-    display: block;
-  }
-  body {
-    display: block;
-    min-height: 0;
-    background: none;
-    font-size: 8.5pt;
-    line-height: 11.5pt;
-  }
-  main.column {
-    width: auto;
-    margin: 0;
-    padding: 0;
-  }
-  main > .body,
-  .map > li {
-    margin-left: 0;
-  }
-  .body,
-  .wide p,
-  .wide .lead,
-  .points li {
-    max-width: none;
-  }
-  .body p + p {
-    margin-top: 2pt;
-  }
-  .body .lead {
-    margin-top: 6pt;
-    font-size: inherit;
-    line-height: inherit;
-  }
-  .name {
-    font:
-      28pt/24pt "Jersey 10",
-      monospace;
-  }
-  .inside {
-    display: block;
-    margin-top: 8pt;
-  }
-  h2 {
-    margin-bottom: 3pt;
-    border-bottom: 1pt solid var(--black);
-    font-size: 14pt;
-    line-height: 13pt;
-    break-after: avoid;
-  }
-  .map h3 {
-    font-size: inherit;
-    line-height: inherit;
-  }
-  /* Positioned boxes print after everything else, which would scramble the text of the PDF for the
-     software that reads resumes. So nothing on paper is positioned. */
-  .map > li,
-  .points li {
-    position: static;
-  }
-  .map > li {
-    row-gap: 0;
-    padding: 0;
+  .sheet {
     border: 0;
-    break-inside: avoid;
-  }
-  .map > li + li {
-    margin-top: 4pt;
-  }
-  .parts > li {
-    grid-template-columns: 80pt minmax(0, 1fr);
-    column-gap: 8pt;
-  }
-  .parts > li + li {
-    margin-top: 0;
-  }
-  .parts p {
-    grid-column: 2;
-  }
-  .map p.facts {
-    margin-top: 0;
-  }
-  .entry .dates,
-  .entry .links {
-    grid-area: auto;
-    padding: 0;
-  }
-  .links {
-    gap: 8pt;
-  }
-  .links a {
-    margin: 0;
-    padding: 0;
-  }
-  a {
-    text-decoration: underline 0.5pt;
-    text-underline-offset: 1.5pt;
-  }
-  .points li + li {
-    margin-top: 0;
-  }
-  .points li {
-    padding-left: 8pt;
-    text-indent: -8pt;
-  }
-  .points li::before {
-    display: inline-block;
-    position: static;
-    margin-right: 5pt;
-    border-width: 1.5pt;
-    vertical-align: 2pt;
   }
 }

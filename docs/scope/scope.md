@@ -12,7 +12,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 
 **Where it stands (19 December 2026):** all 16 are built and live at https://pawanannepu.com/. The `Verify it` boxes are left open on purpose, for a later `/check`.
 
-**Changed after launch:** only Home has the red hero, and the other pages start with a plain heading. Work became Experience and Products, and Blogs became Writing. About has an index of six sections, with new pages for Open source, Research and Books. The ray tracer is no longer listed. The features below describe the first launch, and [0002](../specs/0002-content-model.md) describes the content as it is now.
+**Changed after launch:** only Home has the red hero, and the other pages start with a plain heading. Work became Experience and Products. About has an index of five sections, with new pages for Research and Books. The resume page shows Pawan’s own PDF, unchanged, with buttons to download and share it. The ray tracer is no longer listed. The features below describe the first launch, and [0002](../specs/0002-content-model.md) describes the content as it is now.
 
 ## At a glance
 
@@ -129,7 +129,7 @@ code in `src/pages/[section].astro`
 
 ### 12. Resume
 Let visitors read the resume in the browser, with a separate option to download it. The design does not cover this, so decide where its link lives and how it displays.
-Spec [0003](../specs/0003-resume.md) · code in `src/pages/resume.astro`, `src/content/resume.yaml`, `scripts/finish-build.mjs`
+Spec [0003](../specs/0003-resume.md) · code in `src/pages/resume.astro`, `src/resume.ts`
 **Done when:** a visitor can read the resume on desktop and phone without downloading it, can download it with one click, and you can replace it by changing one source. You have checked that the public copy has no private details you want to keep off the web.
 - [x] Design it (spec): `/architect resume`
 - [x] Build it: `/develop resume`

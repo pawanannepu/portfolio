@@ -1,0 +1,20 @@
+---
+/** Words that are typed and erased in turn, behind a cursor. Put it inside a `one-line` element. */
+interface Props {
+  words: readonly string[];
+}
+
+const { words } = Astro.props;
+---
+
+{/* Screen readers get the whole list at once, not the letters as they come and go */}
+<span class="unseen">{words.join(", ")}</span>
+<span aria-hidden="true">
+  <span class="typed" data-words={JSON.stringify(words)}>
+    {words[0]}
+  </span>
+  <span class="cursor" hidden></span>
+</span>
+<script>
+  import "../scripts/typing";
+</script>

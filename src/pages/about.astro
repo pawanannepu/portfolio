@@ -29,6 +29,9 @@ const sections = await allSections();
           </span>
           <a href={to(`${section.id}/`)}>{section.data.name}</a>
           <p>{section.data.about}</p>
+          <span class="go" aria-hidden="true">
+            -&gt;
+          </span>
         </li>
       ))}
     </ol>

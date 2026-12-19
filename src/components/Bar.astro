@@ -1,5 +1,6 @@
 ---
 import avatar from "../assets/avatar-small.png";
+import { allSections } from "../sections";
 import { author, to } from "../site";
 
 interface Props {
@@ -8,13 +9,12 @@ interface Props {
 
 const { section } = Astro.props;
 const here = Astro.url.pathname;
+const sections = await allSections();
 
 const entries = [
   { name: "Home", href: to("") },
   { name: "About", href: to("about/") },
-  { name: "Experience", href: to("experience/") },
-  { name: "Products", href: to("products/") },
-  { name: "Writing", href: to("writing/") },
+  ...sections.map(({ id, data }) => ({ name: data.name, href: to(`${id}/`) })),
   { name: "Contact", href: to("contact/") },
 ];
 
@@ -27,7 +27,7 @@ const current = ({ name, href }: (typeof entries)[number]) =>
   <a class="me" href={to("")}>
     <img src={avatar.src} width="32" height="32" alt={`${author}, home page`} />
   </a>
-  <ul class="column">
+  <ul>
     {entries.map((entry) => (
       <li>
         <a href={entry.href} aria-current={current(entry)}>

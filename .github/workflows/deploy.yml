@@ -17,7 +17,6 @@ concurrency:
 
 jobs:
   build:
-    # This image includes Google Chrome, which prints the resume PDF
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7

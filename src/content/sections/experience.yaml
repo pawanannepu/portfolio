@@ -3,6 +3,7 @@ name: Experience
 row: 1
 about: companies I’ve started or worked at
 entries:
-  - title: Founder & Engineer, Metheus Lab
+  - title: Founder & Engineer
+    company: { name: Metheus Lab, site: https://metheuslab.com }
     dates: Jul 2026 - Nov 2026
     text: Started a software company, shipped products for paying clients, and earned about $4,000 in five months.

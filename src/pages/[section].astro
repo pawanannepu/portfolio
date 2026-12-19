@@ -16,18 +16,16 @@ export async function getStaticPaths() {
 
 const { section } = Astro.props;
 const { name, about, entries } = section.data;
-
-// The sections that are not in the bar are reached from About, so the bar marks About
-const inBar = ["Experience", "Products", "Writing"].includes(name);
+// The line from the index on About, as a sentence
+const line = `${about.charAt(0).toUpperCase()}${about.slice(1)}.`;
 ---
 
-<Page
-  title={`${name}, ${author}`}
-  description={`${author}: ${about}.`}
-  section={inBar ? name : "About"}
->
+<Page title={`${name}, ${author}`} description={`${author}: ${about}.`} section={name}>
   <main id="main" class="column">
     <PageHeading title={name} address={sectionAddress(section)} />
+    <div class="body">
+      <p class="lead">{line}</p>
+    </div>
     {entries.length > 0 && <EntryList {section} />}
   </main>
 </Page>
