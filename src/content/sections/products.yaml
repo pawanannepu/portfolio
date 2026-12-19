@@ -6,6 +6,7 @@ about: things I’ve built and shipped
 entries:
   - title: Just Convoy
     text: Fleet-tracking app with real-time convoy maps, truck navigation, push-to-talk and SOS alerts. Live on Google Play.
+    live: https://play.google.com/store/apps/details?id=driverapp.com
   - title: pk
     text: An AI coding agent for the terminal.
     live: https://pawanannepu.github.io/pk/
