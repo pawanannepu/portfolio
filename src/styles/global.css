@@ -257,7 +257,36 @@ h1,
   line-height: 32px;
 }
 .role {
+  position: relative;
   color: var(--white);
+}
+/* Read aloud, but not shown */
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* A solid block, one letter wide. src/scripts/titles.ts shows and moves it. */
+.cursor {
+  display: inline-block;
+  width: 1ch;
+  height: 1em;
+  background: var(--white);
+  vertical-align: -0.25em;
+}
+.cursor[hidden] {
+  display: none;
+}
+.blink {
+  animation: blink 900ms step-end infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
 }
 .line {
   max-width: 30ch;

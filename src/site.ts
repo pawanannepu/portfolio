@@ -1,7 +1,17 @@
 /** Facts about the whole site. The public address lives in astro.config.mjs. */
 
 export const author = "Pawan Kumar Annepu";
-export const jobTitle = "Product Engineer";
+
+/** Home types these one after the other. The first one is there when the page opens. */
+export const jobTitles = [
+  "Product Engineer",
+  "Generalist",
+  "Full Stack Developer",
+  "AI Engineer",
+  "Custom Software Developer",
+  "Application Developer",
+  "Product Developer",
+] as const;
 
 export const profiles = [
   { name: "LinkedIn", url: "https://linkedin.com/in/pawanannepu" },

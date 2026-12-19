@@ -1,7 +1,7 @@
 ---
 import avatar from "../assets/avatar.png";
 import Page from "../layouts/Page.astro";
-import { author, jobTitle } from "../site";
+import { author, jobTitles } from "../site";
 ---
 
 <Page
@@ -14,7 +14,14 @@ import { author, jobTitle } from "../site";
     <div class="column hero-inner">
       <h1>{author}</h1>
       <div class="intro">
-        <p class="role">{jobTitle}</p>
+        <p class="role">
+          {/* Screen readers get the whole list at once, not the letters as they come and go */}
+          <span class="unseen">{jobTitles.join(", ")}</span>
+          <span aria-hidden="true">
+            <span class="typed">{jobTitles[0]}</span>
+            <span class="cursor" hidden></span>
+          </span>
+        </p>
         <p class="line">I solve problems by building products around them.</p>
       </div>
       <img
@@ -26,4 +33,7 @@ import { author, jobTitle } from "../site";
       />
     </div>
   </main>
+  <script>
+    import "../scripts/titles";
+  </script>
 </Page>

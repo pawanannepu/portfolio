@@ -38,7 +38,7 @@ A push to `main` publishes the site.
 | An entry on Experience, Products, Open source, Research, Writing or Books | `src/content/sections/<section>.yaml`. Copy an entry to add one |
 | The page of one product: facts, screenshot, parts                         | `src/content/projects/<product>.yaml`                           |
 | The resume, both page and PDF                                             | `src/content/resume.yaml`                                       |
-| Profile links, or the analytics code                                      | `src/site.ts`                                                   |
+| Profile links, the job titles on Home, or the analytics code              | `src/site.ts`                                                   |
 | The public address                                                        | `site` and `base` in `astro.config.mjs`                         |
 | Page text                                                                 | `src/pages/`                                                    |
 | The look                                                                  | `src/styles/global.css`                                         |
@@ -49,7 +49,7 @@ Stored in `docs/specs/`. Format: `docs/specs/NNNN-title.md`. The plan is in `doc
 
 ## Rules
 
-- **The look is settled.** `design/DESIGN.md` has the rules and `design/multi-page/` is the reference. Do not edit `design/`. The site differs from it on purpose: only Home has the red hero, the other pages start with a plain heading (`PageHeading.astro`); the bar has a small avatar that links to Home, and a red line below it; the About page has a resume button; black buttons turn white on hover (black on red is below WCAG AA at 16px); and the footer number comes from the build, since browsers leave out files they already have.
+- **The look is settled.** `design/DESIGN.md` has the rules and `design/multi-page/` is the reference. Do not edit `design/`. The site differs from it on purpose: only Home has the red hero, the other pages start with a plain heading (`PageHeading.astro`); the job title on Home types and erases itself (`src/scripts/titles.ts`); the bar has a small avatar that links to Home, and a red line below it; the About page has a resume button; black buttons turn white on hover (black on red is below WCAG AA at 16px); and the footer number comes from the build, since browsers leave out files they already have.
 - **Pixel art reaches the browser untouched.** Use a plain `<img src={file.src}>`. No image component, no resizing, no inlining. `avatar-small.png` is every second pixel of `avatar.png`, so it stays sharp at 32px. Make it again if the avatar changes.
 - **`--px` is the unit.** Sizes around the portrait are whole multiples of it. The noise behind the portrait is measured from the same box, so they move together.
 - **No half pixels.** Keep the `round(down, …)` margin on `.column`. Jersey 10 only uses sizes where one font pixel is a whole number of screen pixels.
