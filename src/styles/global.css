@@ -224,6 +224,30 @@ h1,
   width: calc(64 * var(--px));
   height: calc(64 * var(--px));
 }
+.avatar img {
+  width: 100%;
+  height: 100%;
+}
+/* The smoke and the glowing tip: 48 frames of 18x26 pixels, laid over the portrait at column 44,
+   row 22. Without it, the portrait shows its own still smoke. scripts/draw-smoke.py draws the frames. */
+@media (prefers-reduced-motion: no-preference) {
+  .avatar::after {
+    content: "";
+    position: absolute;
+    top: calc(22 * var(--px));
+    left: calc(44 * var(--px));
+    width: calc(18 * var(--px));
+    height: calc(26 * var(--px));
+    background: url("../assets/smoke.png") 0 0 / calc(48 * 18 * var(--px)) 100% no-repeat;
+    image-rendering: pixelated;
+    animation: smoke 7.2s steps(48) infinite;
+  }
+}
+@keyframes smoke {
+  to {
+    background-position-x: calc(-48 * 18 * var(--px));
+  }
+}
 
 /* ---- Home: one screen, two halves ----
 
