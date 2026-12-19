@@ -22,7 +22,6 @@ export async function getStaticPaths() {
 
 const { product, next } = Astro.props;
 const { name, summary, live, source, address, page } = product;
-const { file, alt, phoneShape } = page.shot;
 ---
 
 <Page title={`${name}, by ${author}`} description={summary} section="Products">
@@ -32,9 +31,6 @@ const { file, alt, phoneShape } = page.shot;
       <p class="lead">{page.lead}</p>
       <p class="facts">{facts(page)}</p>
       <ProjectLinks {name} links={{ site: live, demo: page.demo, source }} />
-      <div class="shot" style={`--phone-shape: ${phoneShape}`}>
-        <img src={file.src} width={file.width} height={file.height} {alt} />
-      </div>
     </div>
 
     <section class="inside" aria-labelledby="inside">

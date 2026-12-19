@@ -620,20 +620,6 @@ button.block {
   margin-bottom: 0;
 }
 
-/* Real screenshots, in the avatar's greys. The only images that are not pixel art. */
-.shot {
-  margin-top: 24px;
-  border: 4px solid var(--black);
-}
-.shot:hover {
-  border-color: var(--red);
-}
-.shot img {
-  width: 100%;
-  height: auto;
-  image-rendering: auto;
-}
-
 /* ---- The memory map: the entries of a section, the index on About, and the parts of a product ---- */
 
 .map {
@@ -1003,14 +989,6 @@ body:has(.paper) {
 
   .size {
     padding-left: 20px;
-  }
-}
-@media (max-width: 479px) {
-  /* Show the first column at a readable size instead of shrinking all of it */
-  .shot img {
-    aspect-ratio: var(--phone-shape);
-    object-fit: cover;
-    object-position: 0 0;
   }
 }
 @media (max-width: 359px) {

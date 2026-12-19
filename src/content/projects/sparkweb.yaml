@@ -3,9 +3,6 @@ lead: Describe an app and watch it start running in your browser. Then edit it, 
 languages: [TypeScript]
 tests: 690
 status: Live now
-shot:
-  file: ../../assets/projects/sparkweb.webp
-  alt: "sparkweb writing a weather app: the list of generated files, a note that it repaired its own build, and the code."
 parts:
   - name: generator
     text: Plans the app first, then streams the code file by file.

@@ -4,9 +4,6 @@ languages: [TypeScript]
 tests: 1200
 status: v1.0.3
 demo: https://pawanannepu.github.io/pk/demo/pk-cli.mp4
-shot:
-  file: ../../assets/projects/pk.webp
-  alt: pk in a terminal, writing an HTML file and showing the new lines as a diff, with context use on the left.
 parts:
   - name: agent loop
     text: Builds the context, calls the model and runs its tools. It summarizes old messages before the window fills up.

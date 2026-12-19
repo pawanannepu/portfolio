@@ -59,7 +59,7 @@ The content is small, has one editor and belongs in git next to the code. The sc
 | `openSource` | Shows the small "open source" tag |
 | `page` | The file in `projects/` that fills a page of its own |
 
-**A product page**: `lead`, `languages`, `tests`, `status`, `demo`, `shot` and `parts`.
+**A product page**: `lead`, `languages`, `tests`, `status`, `demo` and `parts`.
 
 **Value sourcing**
 
@@ -69,7 +69,6 @@ The content is small, has one editor and belongs in git next to the code. The sc
 | Address of an entry | The `row` of the section, then the place in the list. The second product is `0x22` |
 | Facts line | `languages`, `tests` and `status`, joined in `src/sections.ts` |
 | "Next" link | The next product with a page. The last one links to the first |
-| Screenshot size | Read from the image file |
 | Profile links | `src/profiles.ts` |
 
 **Rules that always hold**: `tests` is rounded down, so the page never claims too much. The resume is `0x06`, after the five sections.

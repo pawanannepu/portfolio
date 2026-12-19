@@ -36,7 +36,7 @@ A push to `main` publishes the site.
 | To change                                                           | Edit                                                            |
 | ------------------------------------------------------------------- | --------------------------------------------------------------- |
 | An entry on Experience, Products, Research, Blogs or Books          | `src/content/sections/<section>.yaml`. Copy an entry to add one |
-| The page of one product: facts, screenshot, parts                   | `src/content/projects/<product>.yaml`                           |
+| The page of one product: facts and parts                            | `src/content/projects/<product>.yaml`                           |
 | The resume, both page and download                                  | Replace `cv/Pawan_Kumar_Annepu_Resume(LTS).pdf`, same name      |
 | The profiles on Contact, with their icons                           | `src/profiles.ts`                                               |
 | The email on Contact, the job titles on Home, or the analytics code | `src/site.ts`                                                   |

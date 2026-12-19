@@ -4,10 +4,6 @@ languages: [Rust, TypeScript]
 tests: 850
 status: v0.1.0
 demo: https://github.com/pawanannepu/switchyard/blob/main/docs/media/switchyard-demo.mp4
-shot:
-  file: ../../assets/projects/switchyard.webp
-  alt: "The switchyard board: two agents are waiting in the Needs you column, one with a question and one for approval, while two more are working."
-  phoneShape: 536 / 732
 parts:
   - name: engine
     text: A Rust daemon. It runs the agents, calls git and keeps history in SQLite. Close the window and the agents keep working.

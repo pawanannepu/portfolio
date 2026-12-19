@@ -3,9 +3,6 @@ lead: Give it a GitHub issue. It writes the fix in a sealed sandbox, runs your t
 languages: [Python, TypeScript]
 tests: 300
 demo: https://github.com/pawanannepu/agentsOnAir#demo
-shot:
-  file: ../../assets/projects/agentsonair.webp
-  alt: "A running agentsOnAir task: live sandbox output with four passing tests, the spending limit, and the steps finished so far."
 parts:
   - name: worker
     text: "A LangGraph loop: build, test, review, and try again when the review finds a problem. Jobs arrive through Redis."
