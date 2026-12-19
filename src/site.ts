@@ -2,6 +2,9 @@
 
 export const author = "Pawan Kumar Annepu";
 
+/** Shown on Contact, and nowhere else. The resume has its own copy. */
+export const email = "pawan.k.annepu@gmail.com";
+
 /** Home types these one after the other. The first one is there when the page opens. */
 export const jobTitles = [
   "Product Engineer",

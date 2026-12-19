@@ -10,12 +10,8 @@ const between = 400; // with nothing but the cursor
 
 const wait = (time: number) => new Promise((resolve) => setTimeout(resolve, time));
 
-/** The lists that Typed.astro leaves on the element. */
-const list = (json: string | undefined) => JSON.parse(json ?? "[]") as string[];
-
 async function run(line: HTMLElement, text: HTMLElement, cursor: HTMLElement) {
-  const words = list(text.dataset.words);
-  const colors = list(text.dataset.colors);
+  const words = JSON.parse(text.dataset.words ?? "[]") as string[];
 
   // A word that is too long for the line is left out. Trying it on takes no time on screen.
   const fits = (word: string) => {
@@ -29,9 +25,6 @@ async function run(line: HTMLElement, text: HTMLElement, cursor: HTMLElement) {
   for (let turn = 0; ; turn = (turn + 1) % words.length) {
     const word = words[turn] ?? "";
     if (turn > 0 && !fits(word)) continue;
-
-    const color = colors[turn];
-    if (color) text.parentElement?.style.setProperty("--ink", color);
 
     for (let end = text.textContent.length + 1; end <= word.length; end++) {
       text.textContent = word.slice(0, end);

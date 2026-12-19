@@ -20,6 +20,7 @@
   --grey-dark: #5d5d5d; /* secondary text on off-white */
   --grey-mid: #969696; /* secondary text on black */
   --white: #f5f5f5;
+  --ember: #ffd25a; /* the glow of the cigarette, on black only */
 
   --px: 8px;
   --column: calc(96 * var(--px));
@@ -277,6 +278,39 @@ h1,
     animation: smoke 7.2s steps(48) infinite;
   }
 }
+/* The dot of the i on the glasses bounces once a second, a whole pixel at a time. This covers the
+   three pixels of column 38 that it moves through, rows 27 to 29: their own colors, from the frame
+   down, and the dot on top. Without it, the portrait shows its own still dot. */
+@media (prefers-reduced-motion: no-preference) {
+  .avatar::before {
+    content: "";
+    position: absolute;
+    top: calc(27 * var(--px));
+    left: calc(38 * var(--px));
+    width: var(--px);
+    height: calc(3 * var(--px));
+    background:
+      linear-gradient(var(--white), var(--white)) 0 calc(2 * var(--px)) / 100% var(--px) no-repeat,
+      linear-gradient(var(--black) 33.33%, #1c1c1c 33.33% 66.67%, #282828 66.67%);
+    animation: bounce 1s step-end infinite;
+  }
+}
+/* Up, a moment in the air, down, and a small second hop */
+@keyframes bounce {
+  0%,
+  56%,
+  80% {
+    background-position-y: calc(2 * var(--px)), 0;
+  }
+  10%,
+  46%,
+  66% {
+    background-position-y: var(--px), 0;
+  }
+  20% {
+    background-position-y: 0, 0;
+  }
+}
 @keyframes smoke {
   to {
     background-position-x: calc(-48 * 18 * var(--px));
@@ -346,14 +380,8 @@ br.small {
   display: inline-block;
   width: 1ch;
   height: 1em;
-  background: var(--ink, currentColor);
+  background: currentColor;
   vertical-align: -0.25em;
-}
-/* Words with a color of their own. The letters are cut out of it, so it can be a gradient. */
-.colored .typed {
-  background: var(--ink);
-  background-clip: text;
-  color: transparent;
 }
 .cursor[hidden] {
   display: none;
@@ -366,9 +394,24 @@ br.small {
     opacity: 0;
   }
 }
+/* A black label behind each line of text, in the yellow of the cigarette. The padding fills the
+   height of the line exactly, so the labels touch. */
 .line {
   max-width: 30ch;
   margin-top: 8px;
+  color: var(--ember);
+  line-height: 40px;
+}
+.line span {
+  padding: 5px 4px;
+  background: var(--black);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+@media (min-width: 624px) {
+  .line span {
+    padding-inline: 8px;
+  }
 }
 /* Stacked: the left shoulder lines up with the left edge of the text */
 .full .avatar {
@@ -439,6 +482,12 @@ br.small {
   .intro {
     font-size: 32px;
     line-height: 40px;
+  }
+  .line {
+    line-height: 48px;
+  }
+  .line span {
+    padding-block: 4px;
   }
 }
 @media (min-width: 1600px) and (min-height: 958px) {
@@ -687,6 +736,50 @@ button.block {
 
 /* ---- Contact ---- */
 
+/* The email address: the first thing on the page. It is built like the blocks of the profiles, with
+   an icon taller than the text and the text at its middle, and fits on one line down to 320px. */
+.mail {
+  font-size: 24px;
+  line-height: 32px;
+}
+.mail a {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+}
+.mail a:hover {
+  box-shadow: 0 0 0 8px var(--black);
+}
+.mail svg {
+  flex: none;
+  width: 40px;
+  height: 30px;
+  fill: currentColor;
+}
+/* The same underline as every link, under the words only */
+.mail span,
+.profiles span {
+  text-decoration: underline 4px var(--red);
+  text-underline-offset: 4px;
+  text-decoration-skip-ink: none;
+}
+.body .mail + .lead {
+  margin-top: 24px;
+}
+@media (max-width: 383px) {
+  .mail {
+    font-size: 20px;
+  }
+  .mail a {
+    gap: 8px;
+  }
+  .mail svg {
+    width: 32px;
+    height: 24px;
+  }
+}
+
 /* Black and red run through the letters without a seam: the picture is twice as wide as the word,
    starts and ends in black, and moves by exactly its own width. */
 .username {
@@ -713,7 +806,7 @@ button.block {
 .profiles {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin: 40px 0 0 var(--gutter);
+  margin: 24px 0 0 var(--gutter);
   /* The blocks share their borders */
   padding: 4px 0 0 4px;
 }
@@ -731,12 +824,6 @@ button.block {
 .profiles svg {
   flex: none;
   fill: currentColor;
-}
-/* The same underline as every link, under the name only */
-.profiles span {
-  text-decoration: underline 4px var(--red);
-  text-underline-offset: 4px;
-  text-decoration-skip-ink: none;
 }
 .profiles a:focus-visible {
   background: var(--black);

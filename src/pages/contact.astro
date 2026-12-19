@@ -3,25 +3,29 @@ import PageHeading from "../components/PageHeading.astro";
 import Typed from "../components/Typed.astro";
 import Page from "../layouts/Page.astro";
 import { profiles, username } from "../profiles";
-import { author } from "../site";
+import { author, email } from "../site";
 
 const names = profiles.map(({ name }) => name);
-const colors = profiles.map(({ color }) => color);
 ---
 
 <Page title={`Contact, ${author}`} description={`How to reach ${author}.`} section="Contact">
   <main id="main" class="column">
     <PageHeading title="Contact" address="0x50" />
     <div class="body">
+      <p class="mail">
+        <a href={`mailto:${email}`}>
+          <svg viewBox="0 3 24 18" aria-hidden="true">
+            <path d="M2 3h20a2 2 0 0 1 2 2v.7l-12 7.5L0 5.7V5a2 2 0 0 1 2-2zM0 8.1l12 7.5 12-7.5V19a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z" />
+          </svg>
+          <span>{email}</span>
+        </a>
+      </p>
       <p class="lead">
-        I’m open to product engineering roles.
+        My username is <span class="username">{username}</span> everywhere.
         <span class="one-line">
           Find me on <br class="small" />
-          <Typed words={names} {colors} end="." />
+          <Typed words={names} end="." />
         </span>
-      </p>
-      <p>
-        My username is <span class="username">{username}</span> everywhere.
       </p>
     </div>
     <ul class="profiles">
