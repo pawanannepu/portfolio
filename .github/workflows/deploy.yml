@@ -1,5 +1,5 @@
 # Checks and builds every change. A change on main is then published to
-# https://pawanannepu.github.io/portfolio/
+# https://pawanannepu.com/
 name: deploy
 
 on:

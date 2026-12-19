@@ -61,7 +61,7 @@ Astro adds structure without adding weight: a page is about 14 KB with the portr
 | A product | `/products/<product>/` |
 | Resume | `/resume/` |
 
-The older addresses `/work/`, `/work/<project>/` and `/blogs/` forward to the new pages. All of them sit under `/portfolio/` until the site has its own domain. `site` and `base` in `astro.config.mjs` are the only place that says so.
+The older addresses `/work/`, `/work/<project>/` and `/blogs/` forward to the new pages. They sit at the top of https://pawanannepu.com, and the first address, `pawanannepu.github.io/portfolio/`, forwards there. `site` and `base` in `astro.config.mjs` are the only place that says so.
 
 ## Consequences
 

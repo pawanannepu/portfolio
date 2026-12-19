@@ -10,7 +10,7 @@ A personal portfolio site that shows who Pawan is, what they have built, and how
 
 _These are recommendations to keep your build orderly, not requirements. Skip anything that does not fit: if you already know how to build a feature, use `/develop` and skip `/architect`. You decide when a feature is `done`._
 
-**Where it stands (19 December 2026):** all 16 are built and live at https://pawanannepu.github.io/portfolio/. The `Verify it` boxes are left open on purpose, for a later `/check`.
+**Where it stands (19 December 2026):** all 16 are built and live at https://pawanannepu.com/. The `Verify it` boxes are left open on purpose, for a later `/check`.
 
 **Changed after launch:** only Home has the red hero, and the other pages start with a plain heading. Work became Experience and Products, and Blogs became Writing. About has an index of six sections, with new pages for Open source, Research and Books. The ray tracer is no longer listed. The features below describe the first launch, and [0002](../specs/0002-content-model.md) describes the content as it is now.
 
@@ -180,7 +180,6 @@ One last pass over the whole site before you share it.
 Out of scope for this launch, kept so the plan stays honest.
 - **Blog publishing**: a post page and a post list · needs a decision
 - **Product listings**: real entries on the Products page · needs a decision
-- **Custom domain**: move from the free host address to your own
 - **Ray tracer**: add it to Products once it is public
 - **Email or contact form**: more ways to get in touch · needs a decision
 

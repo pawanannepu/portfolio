@@ -1,6 +1,6 @@
 # Portfolio
 
-The personal site of Pawan Kumar Annepu, published at https://pawanannepu.github.io/portfolio/
+The personal site of Pawan Kumar Annepu, published at https://pawanannepu.com/
 
 ## Stack
 
@@ -18,7 +18,7 @@ The personal site of Pawan Kumar Annepu, published at https://pawanannepu.github
 ```bash
 nvm use            # Node 24, from .nvmrc
 npm install
-npm run dev        # http://localhost:4321/portfolio/
+npm run dev        # http://localhost:4321/
 npm run check      # format, lint and types. The deploy runs it too
 npm run build      # also prints the resume PDF, which needs Google Chrome
 npm run preview    # serves the finished build

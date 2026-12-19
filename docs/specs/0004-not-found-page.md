@@ -47,4 +47,4 @@ GitHub Pages serves `404.html` with the right status by itself, so the page need
 
 **Positive**: every link on it starts with the base path, so it works at any depth.
 
-**Neutral**: wrong addresses outside `/portfolio/` belong to GitHub until the site has its own domain.
+**Neutral**: the site has its own domain, so every wrong address on it shows this page.

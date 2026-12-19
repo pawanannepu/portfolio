@@ -1,10 +1,11 @@
 import sitemap from "@astrojs/sitemap";
 import { defineConfig, passthroughImageService } from "astro/config";
 
-// The public address. This is the only place it is set.
-// With a custom domain, change `site` and set `base` to "/".
-const site = "https://pawanannepu.github.io";
-const base = "/portfolio/";
+// The public address. This is the only place it is set in the code. The domain itself is connected in
+// the Pages settings on GitHub. Without it, `site` is "https://pawanannepu.github.io" and `base` is
+// "/portfolio/".
+const site = "https://pawanannepu.com";
+const base = "/";
 
 export default defineConfig({
   site,
