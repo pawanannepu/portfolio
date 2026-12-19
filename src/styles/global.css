@@ -327,7 +327,7 @@ h1,
 br.small {
   display: none;
 }
-@media (max-width: 389px) {
+@media (max-width: 359px) {
   br.small {
     display: inline;
   }
@@ -346,8 +346,14 @@ br.small {
   display: inline-block;
   width: 1ch;
   height: 1em;
-  background: currentColor;
+  background: var(--ink, currentColor);
   vertical-align: -0.25em;
+}
+/* Words with a color of their own. The letters are cut out of it, so it can be a gradient. */
+.colored .typed {
+  background: var(--ink);
+  background-clip: text;
+  color: transparent;
 }
 .cursor[hidden] {
   display: none;
@@ -679,7 +685,30 @@ button.block {
   grid-column: 2;
 }
 
-/* ---- Contact: one block for each profile. All of it is the link, and it turns black. ---- */
+/* ---- Contact ---- */
+
+/* Black and red run through the letters without a seam: the picture is twice as wide as the word,
+   starts and ends in black, and moves by exactly its own width. */
+.username {
+  background: linear-gradient(90deg, var(--black), var(--red), var(--black)) 0 0 / 200% 100%;
+  background-clip: text;
+  color: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .username {
+    animation: username 4s linear infinite;
+  }
+}
+@keyframes username {
+  from {
+    background-position-x: 200%;
+  }
+  to {
+    background-position-x: 0%;
+  }
+}
+
+/* One block for each profile. All of it is the link, and it turns black. */
 
 .profiles {
   display: grid;

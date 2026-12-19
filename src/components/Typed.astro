@@ -2,16 +2,25 @@
 /** Words that are typed and erased in turn, behind a cursor. Put it inside a `one-line` element. */
 interface Props {
   words: readonly string[];
+  /** Typed and erased with every word, such as a full stop. */
+  end?: string;
+  /** The color of each word, and of the cursor behind it. A gradient works too. */
+  colors?: readonly string[];
 }
 
-const { words } = Astro.props;
+const { words, end = "", colors } = Astro.props;
+const typed = words.map((word) => word + end);
 ---
 
 {/* Screen readers get the whole list at once, not the letters as they come and go */}
-<span class="unseen">{words.join(", ")}</span>
-<span aria-hidden="true">
-  <span class="typed" data-words={JSON.stringify(words)}>
-    {words[0]}
+<span class="unseen">{words.join(", ") + end}</span>
+<span class:list={{ colored: colors }} style={colors && `--ink: ${colors[0]}`} aria-hidden="true">
+  <span
+    class="typed"
+    data-words={JSON.stringify(typed)}
+    data-colors={colors && JSON.stringify(colors)}
+  >
+    {typed[0]}
   </span>
   <span class="cursor" hidden></span>
 </span>

@@ -6,6 +6,7 @@ import { profiles, username } from "../profiles";
 import { author } from "../site";
 
 const names = profiles.map(({ name }) => name);
+const colors = profiles.map(({ color }) => color);
 ---
 
 <Page title={`Contact, ${author}`} description={`How to reach ${author}.`} section="Contact">
@@ -15,11 +16,13 @@ const names = profiles.map(({ name }) => name);
       <p class="lead">
         I’m open to product engineering roles.
         <span class="one-line">
-          Message me on <br class="small" />
-          <Typed words={names} />.
+          Find me on <br class="small" />
+          <Typed words={names} {colors} end="." />
         </span>
       </p>
-      <p>My username is {username} everywhere.</p>
+      <p>
+        My username is <span class="username">{username}</span> everywhere.
+      </p>
     </div>
     <ul class="profiles">
       {profiles.map(({ name, url, icon }) => (
