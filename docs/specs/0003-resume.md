@@ -16,7 +16,7 @@ Hiring people want to read a resume right away, and often want a file for their 
 - **AC-1**: A visitor can read the resume on desktop and phone without a download.
 - **AC-2**: One click downloads a PDF.
 - **AC-3**: Changing one file changes both the page and the PDF.
-- **AC-4**: The public copy has no phone number, email, home city, school marks or client income.
+- **AC-4**: The public copy has no phone number, email, home city or education.
 - **AC-5**: Software that reads resumes gets the text of the PDF in the right order.
 
 ## Options considered
@@ -40,8 +40,8 @@ Hiring people want to read a resume right away, and often want a file for their 
 
 **Chosen option**: Option 1.
 
-- **Content**: `src/content/resume.yaml`. Project names, links, versions and test counts come from the project files.
-- **Address**: `/resume/`, shown as `0x11`, the first row under About. The bar marks About.
+- **Content**: `src/content/resume.yaml`. Project names, links, versions and test counts come from the section and project files.
+- **Address**: `/resume/`, shown as `0x07`, after the six sections in the index on About. The bar marks About.
 - **Link**: a second button on the About page. The bar and Home stay as designed.
 - **PDF**: `scripts/finish-build.mjs` prints the page with Chrome. The build fails if Chrome or a font is missing, so a broken PDF is never published.
 
@@ -55,8 +55,8 @@ This is the only option that meets both "read it on a phone" and "change one sou
 
 | Value shown | Source |
 |---|---|
-| Headline, experience, skills, awards, education | `resume.yaml` |
-| Project name, links and facts | `src/content/projects/` |
+| Headline, experience, skills, awards | `resume.yaml` |
+| Project name and links, then facts | `src/content/sections/products.yaml`, then `src/content/projects/` |
 | Name and profile links on paper | `src/site.ts` |
 | Site address on paper | `astro.config.mjs` |
 

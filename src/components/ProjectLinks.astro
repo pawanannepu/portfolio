@@ -1,9 +1,7 @@
 ---
-import type { PageData } from "../projects";
-
 interface Props {
   name: string;
-  links: Partial<PageData["links"]>;
+  links: Partial<Record<"site" | "demo" | "source", string | undefined>>;
 }
 
 const { name, links } = Astro.props;

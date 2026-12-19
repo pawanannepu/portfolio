@@ -1,23 +1,23 @@
-# 0002. One YAML file per project
+# 0002. One YAML file per section, with one entry format
 
 **Date**: 2026-12-19
 **Status**: In Progress
 
 ## Summary
 
-Each project has one small text file that holds its name, facts, links and description. The Work page, the project pages and the resume all read that file. Change a version or a test count once, and every page shows it.
+Past work is split into six sections: Experience, Products, Open source, Research, Writing and Books. Each has one small text file with a list of entries, and every entry has the same format. Adding one means copying an entry. Products that deserve more have a second file that fills a page of their own.
 
 ## Context
 
-Project facts change with each release, and the same facts show in several places. If they are typed into each page, they will disagree sooner or later. Blog posts and products come later, and they should not force a rewrite.
+The first version had one file per project, made for a single Work page. The site now presents all kinds of work, so each section needs a list, and four of them start empty. Facts still have to live in one place, because the same names and links show on the Products page, the product pages and the resume.
 
 ## Requirements
 
-- **AC-1**: A version or test count is changed in one file, and every page shows the new value.
-- **AC-2**: Hex addresses and the order of projects follow from one number.
-- **AC-3**: A project that is not public shows "Not public yet", with no page and no link.
+- **AC-1**: A name, link, version or test count is changed in one file, and every page shows the new value.
+- **AC-2**: Hex addresses follow from the order, and are never typed.
+- **AC-3**: Every entry on every section page has the same layout.
 - **AC-4**: A missing or misspelled field stops the build, with a message that names the file.
-- **AC-5**: Blog posts and products can be added later without changing this model.
+- **AC-5**: A section without entries shows its heading and nothing else.
 
 ## Options considered
 
@@ -38,7 +38,7 @@ Project facts change with each release, and the same facts show in several place
 
 ## Decision
 
-**Chosen option**: Option 1. Files live in `src/content/projects/`, and the schema is in `src/content.config.ts`.
+**Chosen option**: Option 1. Sections live in `src/content/sections/`, product pages in `src/content/projects/`, and the schema is in `src/content.config.ts`.
 
 ## Rationale
 
@@ -46,42 +46,44 @@ The content is small, has one editor and belongs in git next to the code. The sc
 
 ## Feature design
 
-**Data model**
+**A section**: `name`, `row` (its place in the index on About), `about` (its line in the index) and `entries`.
+
+**An entry**
 
 | Field | Meaning |
 |---|---|
-| file name | The address: `pk.yaml` becomes `/work/pk/` |
-| `name`, `summary` | Shown on the Work page. The summary is also the search description |
-| `row` | The place on the Work page, counting from 1 |
-| `page` | Everything for the project page. Leave it out when the project is not public |
-| `page.languages`, `page.tests`, `page.status` | Joined into the facts line |
-| `page.links` | `source` is required, `site` and `demo` are optional |
-| `page.shot` | The screenshot, its description, and its shape on small phones |
-| `page.parts` | The "How it works" list |
+| `title`, `text` | Required. For a role, the title is the role and the company |
+| `dates` | Shown on the right |
+| `live`, `source` | Links. Leave out the ones that do not exist |
+| `openSource` | Shows the small "open source" tag |
+| `page` | The file in `projects/` that fills a page of its own |
+
+**A product page**: `lead`, `languages`, `tests`, `status`, `demo`, `shot` and `parts`.
 
 **Value sourcing**
 
 | Value shown | Source |
 |---|---|
-| Hex address | `0x20` plus `row` |
-| Facts line | `languages`, `tests` and `status`, joined in `src/projects.ts` |
-| "Next" link | The next public project by `row`. The last one links to the first |
+| Address of a section | `0x0` and its `row` |
+| Address of an entry | The `row` of the section, then the place in the list. The second product is `0x22` |
+| Facts line | `languages`, `tests` and `status`, joined in `src/sections.ts` |
+| "Next" link | The next product with a page. The last one links to the first |
 | Screenshot size | Read from the image file |
 | Profile links | `profiles` in `src/site.ts` |
 
-**Rules that always hold**: rows count 1, 2, 3 with no gaps. `tests` is rounded down, so the page never claims too much.
+**Rules that always hold**: `tests` is rounded down, so the page never claims too much. The resume is `0x07`, after the six sections.
 
 ## Build plan
 
-1. Write the schema and the five project files, satisfies **AC-1**, **AC-3**, **AC-4**
-2. Work out addresses, facts and order in `src/projects.ts`, satisfies **AC-1**, **AC-2**
-3. Build the Work page and one template for all project pages, satisfies **AC-2**, **AC-3**
-4. Leave Blogs and Products as pages of their own, so that each can get a collection later, satisfies **AC-5**
+1. Write the schema and the six section files, satisfies **AC-1**, **AC-4**
+2. Work out addresses, facts and order in `src/sections.ts`, satisfies **AC-1**, **AC-2**
+3. Build one page template and one entry list for all sections, satisfies **AC-3**, **AC-5**
+4. Build one template for all product pages, satisfies **AC-1**
 
 ## Consequences
 
-**Positive**: adding the ray tracer page later means adding a `page` block to `ray-tracer.yaml`.
+**Positive**: a new section is one new file. It gets its page and its line in the index by itself.
 
 **Negative / tradeoffs**: test counts are still updated by hand.
 
-**Neutral**: blog posts will fit as a second collection of Markdown files. That is a separate decision.
+**Neutral**: writing posts on the site itself, and not only linking to them, is a separate decision.

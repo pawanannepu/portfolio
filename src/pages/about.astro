@@ -1,25 +1,38 @@
 ---
 import PageHeading from "../components/PageHeading.astro";
 import Page from "../layouts/Page.astro";
+import { allSections, sectionAddress } from "../sections";
 import { author, to } from "../site";
+
+const sections = await allSections();
 ---
 
 <Page
   title={`About, ${author}`}
-  description="Final-year B.Tech student in Information Technology who builds tools from scratch."
+  description="I build software, and I don’t stick to one kind. If a problem needs it, I’ll learn it and build it."
   section="About"
 >
   <main id="main" class="column">
     <PageHeading title="About" address="0x10" />
     <div class="body">
-      <p class="lead">
-        I like going down to how things really work: the loop inside an agent, the worktree under a
-        branch, the math behind a pixel.
+      <p class="lead">I’m Pawan. I build software, and I don’t stick to one kind.</p>
+      <p>
+        Apps, tools, backends, low-level stuff: if a problem needs it, I’ll learn it and build it.
       </p>
-      <p>I’m a final-year B.Tech student in Information Technology.</p>
-      <p>I’ve been building for about three years, mostly solo.</p>
-      <p>I write Rust, TypeScript, Python and C.</p>
-      <p>I’m open to product engineering roles.</p>
+      <p>Right now I’m solving problems by building products around them.</p>
+    </div>
+    <ol class="map index">
+      {sections.map((section) => (
+        <li>
+          <span class="addr" aria-hidden="true">
+            {sectionAddress(section)}
+          </span>
+          <a href={to(`${section.id}/`)}>{section.data.name}</a>
+          <p>{section.data.about}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="body">
       <p class="next pair">
         <a class="block" href={to("contact/")}>
           Contact me

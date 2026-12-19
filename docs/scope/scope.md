@@ -12,6 +12,8 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 
 **Where it stands (19 December 2026):** all 16 are built and live at https://pawanannepu.github.io/portfolio/. The `Verify it` boxes are left open on purpose, for a later `/check`.
 
+**Changed after launch:** only Home has the red hero, and the other pages start with a plain heading. Work became Experience and Products, and Blogs became Writing. About has an index of six sections, with new pages for Open source, Research and Books. The ray tracer is no longer listed. The features below describe the first launch, and [0002](../specs/0002-content-model.md) describes the content as it is now.
+
 ## At a glance
 
 | # | Feature | Phase | Status |
@@ -52,7 +54,7 @@ code in `AGENTS.md`, `eslint.config.js`, `.prettierrc.json`
 
 ### 3. Content model
 Decide where project details live. Names, facts, links, and hex addresses show up on both the Work page and the project pages, and the facts change with each release.
-Spec [0002](../specs/0002-content-model.md) · code in `src/content.config.ts`, `src/projects.ts`, `src/content/projects/`
+Spec [0002](../specs/0002-content-model.md) · code in `src/content.config.ts`, `src/sections.ts`, `src/content/`
 **Done when:** you can update a version or test count in one place and every page shows it, and blog posts and products can be added later without a rewrite.
 - [x] Design it (spec): `/architect content model`
 - [x] Build it: `/develop content model`
@@ -72,7 +74,7 @@ code in `src/styles/global.css`, `src/layouts/`, `src/components/`
 
 ### 5. pk project page, live
 The first real page, taken from content to a public address. It proves that the stack, the content, the design, and the hosting all work together.
-code in `src/pages/work/[project].astro`
+code in `src/pages/products/[project].astro`
 **Done when:** anyone can open the pk page at a public address, it matches the design on desktop and phone, and a new change can be published with a repeatable step.
 - [x] Build it: `/develop pk project page`
 - [ ] Verify it: `/check verify pk project page`
@@ -88,14 +90,14 @@ code in `src/pages/index.astro`
 
 ### 7. Work page
 The list of five projects, with a short description, facts, and links for each.
-code in `src/pages/work/index.astro`
+code in `src/pages/[section].astro`
 **Done when:** all five projects show in order, four open their own page, and the ray tracer reads "Not public yet" with no link.
 - [x] Build it: `/develop work page`
 - [ ] Verify it: `/check verify work page`
 
 ### 8. Other project pages
 switchyard, agentsOnAir, and sparkweb, built on the template that the pk page proved.
-code in `src/pages/work/[project].astro`
+code in `src/pages/products/[project].astro`
 **Done when:** all three match the design, their site, demo, and source links work, and the "Next" links go round all four projects.
 - [x] Build it: `/develop other project pages`
 - [ ] Verify it: `/check verify other project pages`
@@ -118,7 +120,7 @@ code in `src/pages/contact.astro`
 
 ### 11. Blogs and Products pages
 Both launch as "Nothing here yet", as designed, so the top bar is complete from day one.
-code in `src/pages/blogs.astro`, `src/pages/products.astro`
+code in `src/pages/[section].astro`
 **Done when:** both pages match the design and every link in the top bar works. The Products heading size is checked, since it still uses the smaller style made for the old, longer title.
 - [x] Build it: `/develop blogs and products pages`
 - [ ] Verify it: `/check verify blogs and products pages`
@@ -179,7 +181,7 @@ Out of scope for this launch, kept so the plan stays honest.
 - **Blog publishing**: a post page and a post list · needs a decision
 - **Product listings**: real entries on the Products page · needs a decision
 - **Custom domain**: move from the free host address to your own
-- **Ray tracer page**: add `0x25` once the project is public
+- **Ray tracer**: add it to Products once it is public
 - **Email or contact form**: more ways to get in touch · needs a decision
 
 ## Legend

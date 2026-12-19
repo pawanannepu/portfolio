@@ -12,13 +12,13 @@ const here = Astro.url.pathname;
 const entries = [
   { name: "Home", href: to("") },
   { name: "About", href: to("about/") },
-  { name: "Work", href: to("work/") },
-  { name: "Blogs", href: to("blogs/") },
+  { name: "Experience", href: to("experience/") },
   { name: "Products", href: to("products/") },
+  { name: "Writing", href: to("writing/") },
   { name: "Contact", href: to("contact/") },
 ];
 
-/** "page" on the page itself, and "true" on a page below it, such as a project under Work. */
+/** "page" on the page itself, and "true" on a page below it, such as a product under Products. */
 const current = ({ name, href }: (typeof entries)[number]) =>
   name === section ? (href === here ? "page" : "true") : undefined;
 ---

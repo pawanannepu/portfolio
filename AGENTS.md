@@ -33,14 +33,15 @@ A push to `main` publishes the site.
 
 ## Where things live
 
-| To change                            | Edit                                    |
-| ------------------------------------ | --------------------------------------- |
-| A project's facts, links or text     | `src/content/projects/<project>.yaml`   |
-| The resume, both page and PDF        | `src/content/resume.yaml`               |
-| Profile links, or the analytics code | `src/site.ts`                           |
-| The public address                   | `site` and `base` in `astro.config.mjs` |
-| Page text                            | `src/pages/`                            |
-| The look                             | `src/styles/global.css`                 |
+| To change                                                                 | Edit                                                            |
+| ------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| An entry on Experience, Products, Open source, Research, Writing or Books | `src/content/sections/<section>.yaml`. Copy an entry to add one |
+| The page of one product: facts, screenshot, parts                         | `src/content/projects/<product>.yaml`                           |
+| The resume, both page and PDF                                             | `src/content/resume.yaml`                                       |
+| Profile links, or the analytics code                                      | `src/site.ts`                                                   |
+| The public address                                                        | `site` and `base` in `astro.config.mjs`                         |
+| Page text                                                                 | `src/pages/`                                                    |
+| The look                                                                  | `src/styles/global.css`                                         |
 
 ## Specs
 
@@ -57,7 +58,9 @@ Stored in `docs/specs/`. Format: `docs/specs/NNNN-title.md`. The plan is in `doc
 - **The fonts hold basic Latin, `©` and `’` only.** Jersey 10, used for headings, has no `’`. Anything else needs a new subset.
 - **Links inside the site go through `to()`** from `src/site.ts`, which adds the base path.
 - **Facts are never typed twice.** Pages read them from the content files.
-- **This repository is public.** Keep the phone number, email, home city, school marks and client income out of it. Never commit a private resume.
+- **Pawan is a builder of any kind of software.** No page mentions college, a degree or being a student, and no line narrows the work to AI agents or developer tools.
+- **Empty sections stay empty.** A section without entries shows only its heading. No placeholder text, and no invented facts or links.
+- **This repository is public.** Keep the phone number, email, home city and education out of it. Never commit a private resume.
 - **No CSS positioning in the print styles.** It scrambles the text order of the resume PDF.
 
 _Drafted by /audit from the repo, worth a quick human pass. Edit freely: once a line stops matching this draft, later runs treat it as curated and will flag rather than overwrite it._

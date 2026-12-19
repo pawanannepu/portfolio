@@ -1,28 +1,21 @@
 # 689 Rust and 172 TypeScript test cases, counted in the source on 19 December 2026
-name: switchyard
-row: 2
-summary: Runs coding agents side by side, each in its own git worktree.
-page:
-  lead: One agent in one terminal is easy. With three, they edit the same files and you lose track of which one is stuck. switchyard fixes both.
-  languages: [Rust, TypeScript]
-  tests: 850
-  status: v0.1.0
-  links:
-    site: https://pawanannepu.github.io/switchyard/
-    demo: https://github.com/pawanannepu/switchyard/blob/main/docs/media/switchyard-demo.mp4
-    source: https://github.com/pawanannepu/switchyard
-  shot:
-    file: ../../assets/projects/switchyard.webp
-    alt: "The switchyard board: two agents are waiting in the Needs you column, one with a question and one for approval, while two more are working."
-    phoneShape: 536 / 732
-  parts:
-    - name: engine
-      text: A Rust daemon. It runs the agents, calls git and keeps history in SQLite. Close the window and the agents keep working.
-    - name: socket
-      text: The app and the engine talk JSON-RPC over a Unix socket that only your user can open. Nothing listens on the network.
-    - name: worktrees
-      text: Each agent gets its own folder and branch, so five of them can edit the same file. Your checkout changes only when you merge.
-    - name: adapters
-      text: Claude Code, Codex, Gemini CLI and OpenCode report their state through their own hooks, and your answers go back the same way.
-    - name: app
-      text: Tauri and React. It only shows what the engine is doing and sends back your decisions.
+lead: One agent in one terminal is easy. With three, they edit the same files and you lose track of which one is stuck. switchyard fixes both.
+languages: [Rust, TypeScript]
+tests: 850
+status: v0.1.0
+demo: https://github.com/pawanannepu/switchyard/blob/main/docs/media/switchyard-demo.mp4
+shot:
+  file: ../../assets/projects/switchyard.webp
+  alt: "The switchyard board: two agents are waiting in the Needs you column, one with a question and one for approval, while two more are working."
+  phoneShape: 536 / 732
+parts:
+  - name: engine
+    text: A Rust daemon. It runs the agents, calls git and keeps history in SQLite. Close the window and the agents keep working.
+  - name: socket
+    text: The app and the engine talk JSON-RPC over a Unix socket that only your user can open. Nothing listens on the network.
+  - name: worktrees
+    text: Each agent gets its own folder and branch, so five of them can edit the same file. Your checkout changes only when you merge.
+  - name: adapters
+    text: Claude Code, Codex, Gemini CLI and OpenCode report their state through their own hooks, and your answers go back the same way.
+  - name: app
+    text: Tauri and React. It only shows what the engine is doing and sends back your decisions.

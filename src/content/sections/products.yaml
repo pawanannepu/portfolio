@@ -1,0 +1,31 @@
+# To add an entry, copy one, from its "- title" to the next.
+# `page` is optional. It names a file in src/content/projects/ that fills a page of its own.
+name: Products
+row: 2
+about: things I’ve built and shipped
+entries:
+  - title: Just Convoy
+    text: Fleet-tracking app with real-time convoy maps, truck navigation, push-to-talk and SOS alerts. Live on Google Play.
+  - title: pk
+    text: An AI coding agent for the terminal.
+    live: https://pawanannepu.github.io/pk/
+    source: https://github.com/pawanannepu/pk
+    openSource: true
+    page: pk
+  - title: switchyard
+    text: A desktop app that lets several coding agents work on one repository at once.
+    live: https://pawanannepu.github.io/switchyard/
+    source: https://github.com/pawanannepu/switchyard
+    openSource: true
+    page: switchyard
+  - title: sparkweb
+    text: Builds a working web app from one sentence.
+    live: https://sparkweb-web.vercel.app
+    source: https://github.com/pawanannepu/sparkweb
+    openSource: true
+    page: sparkweb
+  - title: agentsOnAir
+    text: Takes a GitHub issue to a tested, reviewed fix.
+    source: https://github.com/pawanannepu/agentsOnAir
+    openSource: true
+    page: agentsonair

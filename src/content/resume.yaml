@@ -1,15 +1,15 @@
 # The public resume. It becomes the Resume page and the PDF.
 #
 # PUBLIC: this file and everything in it is on the open web.
-# Keep the phone number, email, home city and client income out of it.
+# Keep the phone number, email, home city and education out of it.
 # Use plain keyboard characters and the ’ apostrophe only. The fonts have nothing else.
 
 headline: Product Engineer who takes ideas from zero to shipped.
 summary: >-
-  Paid client software, an Android app live on Google Play, and four open-source AI developer tools
-  built solo in TypeScript, Python and Rust. Builds AI coding agents, agent harnesses, sandboxed code
-  execution and evals, plus full-stack apps from React and Next.js frontends to FastAPI and Rust
-  backends, and proves every launch with tests, CI and measured results.
+  Builds apps, tools, backends and low-level software: paid client work, an Android app live on Google
+  Play, and four open-source projects built solo in TypeScript, Python and Rust. Works across the
+  stack, from React and Next.js frontends to FastAPI and Rust backends, and proves every launch with
+  tests, CI and measured results.
 
 experience:
   - role: Founder & Engineer
@@ -21,7 +21,7 @@ experience:
       - Automated a Shopify agency’s entire product listing and auditing pipeline, so its team no longer had to create and check listings by hand
     tools: [TypeScript, JavaScript, React, Python, PostgreSQL, Docker, Git, CI/CD]
 
-# Names, links, versions and test counts come from src/content/projects/
+# Names and links come from sections/products.yaml, versions and test counts from projects/
 projects:
   - project: pk
     title: AI coding agent for the terminal
@@ -98,12 +98,6 @@ skills:
 
 awards:
   - title: All India Rank 6
-    detail: ByteVerse National-Level Hackathon, NIT Patna (2025)
+    detail: ByteVerse National-Level Hackathon (2025)
   - title: Finalist
-    detail: Hacksagon National-Level Hackathon, ABV-IIITM Gwalior (2025)
-
-education:
-  - school: Madhav Institute of Technology & Science, Gwalior
-    dates: 2023 - 2027
-    degree: B.Tech, Information Technology (AI & Robotics)
-    detail: Data Structures & Algorithms, Operating Systems, DBMS, Computer Networks, Software Engineering
+    detail: Hacksagon National-Level Hackathon (2025)

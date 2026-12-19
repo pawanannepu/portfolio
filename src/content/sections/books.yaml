@@ -1,0 +1,5 @@
+# To add an entry, copy one from experience.yaml or products.yaml. All sections share one format.
+name: Books
+row: 6
+about: books I’ve written
+entries: []

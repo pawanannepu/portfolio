@@ -1,4 +1,0 @@
-# Not public, so there is no `page`. Add one when it is.
-name: ray tracer
-row: 5
-summary: A 3D renderer written in C from scratch.

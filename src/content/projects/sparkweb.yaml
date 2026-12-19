@@ -1,26 +1,19 @@
 # 696 test cases, counted in the source on 19 December 2026
-name: sparkweb
-row: 4
-summary: Turns a prompt into a working React and Postgres app you can publish.
-page:
-  lead: Describe an app and watch it start running in your browser. Then edit it, publish it, and keep the code.
-  languages: [TypeScript]
-  tests: 690
-  status: Live now
-  links:
-    site: https://sparkweb-web.vercel.app
-    source: https://github.com/pawanannepu/sparkweb
-  shot:
-    file: ../../assets/projects/sparkweb.webp
-    alt: "sparkweb writing a weather app: the list of generated files, a note that it repaired its own build, and the code."
-  parts:
-    - name: generator
-      text: Plans the app first, then streams the code file by file.
-    - name: runtime
-      text: Vite and a Postgres database both run inside the browser tab, so the preview needs no server.
-    - name: repair
-      text: When the build breaks, it reads the error and patches the cause. A loop detector stops it from retrying forever.
-    - name: history
-      text: Every change is a snapshot named by its SHA-256 hash. You can compare, roll back or branch from any of them.
-    - name: publishing
-      text: Builds the snapshot in isolation and serves it from its own subdomain.
+lead: Describe an app and watch it start running in your browser. Then edit it, publish it, and keep the code.
+languages: [TypeScript]
+tests: 690
+status: Live now
+shot:
+  file: ../../assets/projects/sparkweb.webp
+  alt: "sparkweb writing a weather app: the list of generated files, a note that it repaired its own build, and the code."
+parts:
+  - name: generator
+    text: Plans the app first, then streams the code file by file.
+  - name: runtime
+    text: Vite and a Postgres database both run inside the browser tab, so the preview needs no server.
+  - name: repair
+    text: When the build breaks, it reads the error and patches the cause. A loop detector stops it from retrying forever.
+  - name: history
+    text: Every change is a snapshot named by its SHA-256 hash. You can compare, roll back or branch from any of them.
+  - name: publishing
+    text: Builds the snapshot in isolation and serves it from its own subdomain.

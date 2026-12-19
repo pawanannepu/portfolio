@@ -1,0 +1,33 @@
+---
+import EntryList from "../components/EntryList.astro";
+import PageHeading from "../components/PageHeading.astro";
+import Page from "../layouts/Page.astro";
+import { allSections, sectionAddress, type Section } from "../sections";
+import { author } from "../site";
+
+interface Props {
+  section: Section;
+}
+
+export async function getStaticPaths() {
+  const sections = await allSections();
+  return sections.map((section) => ({ params: { section: section.id }, props: { section } }));
+}
+
+const { section } = Astro.props;
+const { name, about, entries } = section.data;
+
+// The sections that are not in the bar are reached from About, so the bar marks About
+const inBar = ["Experience", "Products", "Writing"].includes(name);
+---
+
+<Page
+  title={`${name}, ${author}`}
+  description={`${author}: ${about}.`}
+  section={inBar ? name : "About"}
+>
+  <main id="main" class="column">
+    <PageHeading title={name} address={sectionAddress(section)} />
+    {entries.length > 0 && <EntryList {section} />}
+  </main>
+</Page>
