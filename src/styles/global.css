@@ -1,7 +1,7 @@
 /* The design system. design/DESIGN.md explains the rules behind it.
 
-   --px is one pixel of the portrait. The column, the name and the spacing around them are whole
-   multiples of it, so nothing ever lands on half a screen pixel. */
+   --px is one pixel of the portrait. The name and the spacing around it are whole multiples of it,
+   so nothing ever lands on half a screen pixel. */
 
 @font-face {
   font-family: "Jersey 10";
@@ -22,25 +22,71 @@
   --white: #f5f5f5;
   --ember: #ffd25a; /* the glow of the cigarette, on black only */
 
-  --px: 8px;
-  --column: calc(96 * var(--px));
+  --column: min(768px, 100% - 64px - var(--safe-left) - var(--safe-right));
   --gutter: 96px; /* holds the hex addresses */
+  --bar: 48px; /* the height of the bar */
+
+  /* The parts of the screen behind a notch or a rounded corner */
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
 
   --mono: "M PLUS 1 Code", ui-monospace, Menlo, Consolas, monospace;
   /* Jersey 10 is drawn 18.6667 pixels to the em, so its size is one font pixel x 56 / 3 */
   --jersey: calc(56 / 3);
 }
 
-/* Small tablets, and laptops with a short window */
-@media (max-width: 831px), (max-height: 719px) {
-  :root {
-    --px: 6px;
-  }
-}
 @media (max-width: 623px) {
   :root {
     --column: 100%;
     --gutter: 0px;
+  }
+}
+
+/* Large monitors and 4K screens: the same pages, larger. Nearly every size above and below is a
+   multiple of 4, so 1.25 keeps them whole too. The steps and the two sizes that are not are set
+   here. Home only needs the larger bar, since its --px already follows the window. */
+@media (min-width: 2200px) and (min-height: 1200px) {
+  :root {
+    --bar: 60px;
+  }
+  .skip,
+  .bar,
+  main.column,
+  .end {
+    zoom: 1.25;
+  }
+  .column {
+    --step: 4px;
+  }
+  .bar ul {
+    --step: 8px;
+  }
+  .bar .me img {
+    width: 25.6px;
+    height: 25.6px;
+    margin: 3.2px;
+  }
+  main .heading h1 {
+    font-size: calc(4.8px * var(--jersey));
+  }
+}
+@media (min-width: 3400px) and (min-height: 1700px) {
+  :root {
+    --bar: 96px;
+  }
+  .skip,
+  .bar,
+  main.column,
+  .end {
+    zoom: 2;
+  }
+  .bar .me img {
+    width: 32px;
+    height: 32px;
+    margin: 0;
+  }
+  main .heading h1 {
+    font-size: calc(5px * var(--jersey));
   }
 }
 
@@ -69,6 +115,7 @@ body {
   color: var(--black);
   font: 16px/24px var(--mono);
   font-synthesis: none;
+  overflow-wrap: break-word;
 }
 
 ul,
@@ -123,7 +170,7 @@ button:focus-visible {
   width: var(--column);
   margin-inline: auto;
   /* Centred, but never on a half pixel */
-  margin-left: round(down, calc((100% - var(--column)) / 2), 1px);
+  margin-left: round(down, calc((100% - var(--column)) / 2), var(--step, 1px));
 }
 
 /* ---- The bar: the same on every page. The current page is the solid block. ---- */
@@ -145,6 +192,7 @@ button:focus-visible {
 
 .bar {
   position: relative;
+  padding-inline: var(--safe-left) var(--safe-right);
   background: var(--black);
   color: var(--white);
 }
@@ -162,8 +210,17 @@ button:focus-visible {
 /* Centred, but never on a half pixel: the links take up an even number of pixels */
 .bar ul {
   display: flex;
+  position: static;
   justify-content: center;
-  width: round(down, 100%, 2px);
+  width: round(down, 100%, var(--step, 2px));
+  /* Browsers style a popover as a white box. Here it is only one on small screens. */
+  overflow: visible;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+.menu {
+  display: none;
 }
 .bar a {
   display: block;
@@ -174,7 +231,7 @@ button:focus-visible {
 .bar .me {
   position: absolute;
   top: 0;
-  left: 8px;
+  left: calc(8px + var(--safe-left));
   padding: 8px;
 }
 .bar a[aria-current] {
@@ -192,12 +249,13 @@ button:focus-visible {
   outline-offset: -4px;
 }
 
-/* The eight links take 672px. Narrower windows put them beside the avatar, closer together. */
-@media (max-width: 799px) {
+/* The eight links take 672px. Narrower windows, and phones on their side with a notch, put them
+   beside the avatar, closer together. */
+@media (max-width: 919px) {
   .bar {
     display: flex;
     align-items: center;
-    padding-left: 4px;
+    padding-left: calc(4px + var(--safe-left));
   }
   .bar .me {
     position: static;
@@ -207,23 +265,87 @@ button:focus-visible {
     width: round(down, calc(100% - 40px), 2px); /* the avatar takes 40px */
   }
   .bar li a {
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 799px) {
+  .bar li a {
     padding-inline: 8px;
   }
 }
-/* Two lines: Home to Products, then Research to Contact. The width keeps Research off the first. */
-@media (max-width: 599px) {
+/* Small screens: three dashes on the right open the list below the bar. The browser does the rest:
+   a tap outside or the Escape key closes it. Browsers without popovers show the links in rows. */
+@media (max-width: 767px) {
   .bar ul {
     flex-wrap: wrap;
-    justify-content: flex-start;
-    max-width: 344px;
   }
-  .bar li a {
-    padding-block: 10px;
+  @supports selector(:popover-open) {
+    .menu {
+      display: block;
+      margin-left: auto;
+      padding: 12px;
+      border: 0;
+      background: none;
+      color: inherit;
+      cursor: pointer;
+    }
+    .menu svg {
+      display: block;
+      fill: currentColor;
+    }
+    .cross,
+    .bar:has(:popover-open) .dashes {
+      display: none;
+    }
+    .bar:has(:popover-open) .cross {
+      display: inline;
+    }
+    .bar:has(:popover-open) .menu {
+      background: var(--white);
+      color: var(--black);
+    }
+    .menu:focus-visible {
+      outline-color: var(--red);
+      outline-offset: -4px;
+    }
+
+    .bar ul {
+      display: none;
+    }
+    .bar ul:popover-open {
+      display: grid;
+      position: absolute;
+      justify-content: stretch;
+      inset: var(--bar) 0 auto;
+      width: 100%;
+      max-width: none;
+      border-bottom: 8px solid var(--red);
+      background: var(--black);
+      color: var(--white);
+    }
+    .bar li a {
+      padding: 12px calc(20px + var(--safe-right)) 12px calc(20px + var(--safe-left));
+      font-size: 24px;
+    }
   }
 }
-@media (max-width: 335px) {
-  .bar li a {
-    padding-inline: 6px;
+/* Phones on their side: two columns, so that the list fits the height */
+@media (min-width: 480px) and (max-width: 767px) and (max-height: 479px) {
+  .bar ul:popover-open {
+    grid-template-rows: repeat(4, auto);
+    grid-template-columns: 1fr 1fr;
+    grid-auto-flow: column;
+  }
+}
+/* It unrolls in steps, like everything else that moves here */
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .bar ul:popover-open {
+    animation: unroll 160ms steps(8);
+  }
+}
+@keyframes unroll {
+  from {
+    clip-path: inset(0 0 100%);
   }
 }
 
@@ -237,16 +359,6 @@ button:focus-visible {
 .hero-inner {
   position: relative;
 }
-/* The portrait's own background, tiled. It starts a whole number of tiles away from the portrait,
-   so the two line up and the portrait has no visible edge. */
-.hero-inner::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  background: url("../assets/noise.png") 0 100% / calc(64 * var(--px)) repeat;
-  image-rendering: pixelated;
-}
 h1,
 .intro {
   position: relative;
@@ -258,10 +370,23 @@ h1,
   bottom: 0;
   width: calc(64 * var(--px));
   height: calc(64 * var(--px));
+  z-index: 0;
 }
 .avatar img {
-  width: 100%;
-  height: 100%;
+  width: calc(64 * var(--px));
+  height: calc(64 * var(--px));
+}
+/* The portrait's own background, tiled, far enough to fill any window. It starts a whole number of
+   tiles away from the portrait, so the two line up and the portrait has no visible edge. */
+.noise {
+  position: absolute;
+  z-index: -1;
+  top: calc(-12 * 64 * var(--px));
+  left: calc(-20 * 64 * var(--px));
+  width: calc(41 * 64 * var(--px));
+  height: calc(13 * 64 * var(--px));
+  background: url("../assets/noise.png") 0 0 / calc(64 * var(--px)) repeat;
+  image-rendering: pixelated;
 }
 /* The smoke and the glowing tip: 48 frames of 18x26 pixels, laid over the portrait at column 44,
    row 22. Without it, the portrait shows its own still smoke. scripts/draw-smoke.py draws the frames. */
@@ -317,36 +442,59 @@ h1,
   }
 }
 
-/* ---- Home: one screen, two halves ----
+/* ---- Home: one screen, in any window ----
 
-   Large windows: text left, portrait right, centred as one group. The top of the name lines up with
-   the top of the hair, and the portrait stands on the bottom edge. The figure fills columns 5 to 59
-   and rows 3 to 64 of its 64x64 image, so 54 and 61 are its real width and height. */
+   Upright windows: the text, and the portrait below it. Wide windows: text left, portrait right,
+   centred as one group. The top of the name lines up with the top of the hair, and the portrait
+   stands on the bottom edge. The figure fills columns 5 to 59 and rows 3 to 64 of its 64x64 image,
+   so 54 and 61 are its real width and height.
+
+   --px is the largest whole number of pixels that fits the window, both ways. In each formula, the
+   part in brackets is the room that is left for things measured in --px, and the number below it is
+   how many --px they take. */
 
 .home {
-  --px: 5px;
+  --px: 5px; /* for browsers without round() */
+  --wide: calc(100vw - var(--safe-left) - var(--safe-right));
+  --high: calc(100svh - var(--bar));
+
+  /* The job title. On red, so never below 24px */
+  --title: 24px;
+  --title-line: 32px;
+  /* The sentence */
+  --label: 24px;
+  --label-line: 40px;
+}
+@supports (width: round(down, 1px, 1px)) {
+  .home {
+    /* Phones: room for the text and 50 rows of the figure, which is everything but the shirt */
+    --px: round(down, min((var(--wide) - 40px) / 54, max(4px, (var(--high) - 144px) / 85)), 1px);
+  }
 }
 .full {
   display: flex;
   flex: 1;
   flex-direction: column;
   justify-content: flex-end;
-  padding-block: 32px 0;
+  padding: 20px var(--safe-right) 0 var(--safe-left);
 }
-.full .hero-inner::before {
-  top: -2000px;
-  left: calc(20px - (5 + 64 * 10) * var(--px));
-  width: calc(64 * 21 * var(--px));
+/* The portrait takes the height that is left. When that is not enough, the shirt runs off the bottom
+   edge, so that the first screen always shows the whole face. Any height left over goes to the top. */
+.full .hero-inner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
 }
 .full h1 {
-  margin-top: calc(-1 * var(--px));
+  max-width: calc(60 * var(--px)); /* one word on each line */
+  margin-top: auto;
   font-size: calc(var(--px) * var(--jersey));
   line-height: calc(12 * var(--px));
 }
 .intro {
-  margin-top: 16px;
-  font-size: 24px;
-  line-height: 32px;
+  margin-top: 10px;
+  font-size: var(--title);
+  line-height: var(--title-line);
 }
 .role {
   color: var(--white);
@@ -395,15 +543,19 @@ br.small {
   }
 }
 /* A black label behind each line of text, in the yellow of the cigarette. The padding fills the
-   height of the line exactly, so the labels touch. */
+   height of the line (the letters take 1.25 of their size), and one more pixel at the top, so that
+   no red shows between the labels. */
 .line {
   max-width: 30ch;
-  margin-top: 8px;
+  margin-top: 4px;
   color: var(--ember);
-  line-height: 40px;
+  font-size: var(--label);
+  line-height: var(--label-line);
+  text-wrap: balance;
 }
 .line span {
-  padding: 5px 4px;
+  --fill: calc((var(--label-line) - 1.25 * var(--label)) / 2);
+  padding: calc(var(--fill) + 1px) 4px var(--fill);
   background: var(--black);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -416,43 +568,105 @@ br.small {
 /* Stacked: the left shoulder lines up with the left edge of the text */
 .full .avatar {
   position: relative;
-  max-width: none;
-  margin: calc(24px - 3 * var(--px)) 0 0 calc(-5 * var(--px));
+  flex: 1 0 calc(43 * var(--px));
+  min-height: 0;
+  max-height: calc(64 * var(--px));
+  margin: calc(12px - 3 * var(--px)) 0 0 calc(-5 * var(--px));
 }
 
-@media (min-width: 384px) {
+/* Two lines instead of three, and more room for the portrait */
+@media (max-width: 383px), (max-width: 623px) and (max-height: 799px) {
   .home {
-    --px: 6px;
+    --label: 20px;
+    --label-line: 32px;
   }
 }
+/* Between a phone and a tablet: as wide as the figure or the sentence, in the middle */
+@media (min-width: 480px) and (max-width: 623px) {
+  .home {
+    --column: calc(max(54 * var(--px), 344px) + 40px);
+  }
+}
+/* Upright tablets and monitors: in the middle */
 @media (min-width: 624px) {
   .home {
     --px: 8px;
-    --column: 576px;
+    --column: max(54 * var(--px), 352px); /* the figure, or the sentence on two lines */
   }
-  .full .hero-inner::before {
-    left: calc((5 + 64 * 10) * -1 * var(--px));
-  }
-}
-@media (min-width: 1000px) {
-  .home {
-    --px: 7px;
-    --text: 384px;
-    --column: calc(var(--text) + 64px + 54 * var(--px));
+  @supports (width: round(down, 1px, 1px)) {
+    .home {
+      --px: round(
+        down,
+        min(
+          (var(--wide) - 40px) / 54,
+          max(4px, min((var(--high) - 192px) / 97, (var(--high) - 80px) / 110))
+        ),
+        1px
+      );
+      /* The text grows with the portrait, 8px at a time */
+      --title: max(24px, round(down, 2.7 * var(--px), 8px));
+      --title-line: calc(var(--title) + 8px);
+      --label: var(--title);
+      --label-line: max(40px, 1.5 * var(--label));
+    }
   }
   .full {
-    padding-top: 48px;
+    padding-top: 32px;
+  }
+  .intro {
+    margin-top: 16px;
+  }
+  .line {
+    margin-top: 8px;
+  }
+  .full .avatar {
+    margin-top: calc(24px - 3 * var(--px));
+  }
+}
+
+/* Wide windows, from a phone on its side to a 4K screen */
+@media (min-width: 480px) and (min-aspect-ratio: 21/20) {
+  .home {
+    --px: 6px;
+    --gap: clamp(20px, 5.7vw, 64px);
+    --least: 352px; /* the sentence on two lines */
+    --text: max(48 * var(--px), var(--least));
+    --column: calc(var(--text) + var(--gap) + 54 * var(--px));
+  }
+  @supports (width: round(down, 1px, 1px)) {
+    .home {
+      --px: max(
+        3px,
+        round(
+          down,
+          min(
+            (var(--wide) - max(40px, 6vw) - var(--gap)) / 102,
+            (var(--wide) - 24px - var(--gap) - var(--least)) / 54,
+            (var(--high) - 8px - var(--above)) / 61
+          ),
+          1px
+        )
+      );
+      --above: 48px;
+    }
+  }
+  .full {
+    padding-top: var(--above, 48px);
+  }
+  .full .column {
+    padding-inline: 0;
   }
   .full .hero-inner {
-    height: calc(61 * var(--px));
-  }
-  .full .hero-inner::before {
-    left: calc(100% + (5 - 64 * 11) * var(--px));
-    width: calc(64 * 22 * var(--px));
+    display: block;
+    flex: none;
+    min-height: calc(61 * var(--px));
   }
   .full h1,
   .intro {
     width: var(--text);
+  }
+  .full h1 {
+    margin-top: calc(-1 * var(--px));
   }
   .intro {
     margin-top: 24px;
@@ -463,37 +677,27 @@ br.small {
     margin: 0;
   }
 }
-@media (min-width: 1000px) and (min-height: 592px) {
+/* Phones on their side: a smaller sentence, and less room above */
+@media (min-width: 480px) and (min-aspect-ratio: 21/20) and (max-height: 479px),
+  (min-width: 480px) and (max-width: 679px) and (min-aspect-ratio: 21/20) {
   .home {
-    --px: 8px;
-  }
-}
-@media (min-width: 1120px) and (min-height: 714px) {
-  .home {
-    --px: 10px;
-    --text: 480px;
-  }
-}
-@media (min-width: 1360px) and (min-height: 836px) {
-  .home {
-    --px: 12px;
-    --text: 576px;
+    --above: 16px;
+    --least: 312px; /* the longest job title and the cursor */
+    --label: 16px;
+    --label-line: 24px;
   }
   .intro {
-    font-size: 32px;
-    line-height: 40px;
+    margin-top: 8px;
   }
   .line {
-    line-height: 48px;
-  }
-  .line span {
-    padding-block: 4px;
+    margin-top: 4px;
   }
 }
-@media (min-width: 1600px) and (min-height: 958px) {
+/* The longest job title is left out here. src/scripts/typing.ts skips what does not fit. */
+@media (min-width: 480px) and (max-width: 639px) and (min-aspect-ratio: 21/20) {
   .home {
-    --px: 14px;
-    --text: 672px;
+    --least: 272px;
+    --gap: 20px;
   }
 }
 
@@ -504,6 +708,11 @@ main {
 }
 main.column {
   padding-block: 48px 96px;
+}
+@media (max-height: 479px) {
+  main.column {
+    padding-block: 32px 56px;
+  }
 }
 
 /* The hex address and the page name, on the same left edge as the text */
@@ -595,7 +804,8 @@ button.block {
 /* 48px tall targets that take no extra room in the row */
 .links {
   display: flex;
-  gap: 24px;
+  flex-wrap: wrap;
+  gap: 8px 24px;
 }
 .links a,
 .map h2 a {
@@ -612,6 +822,7 @@ button.block {
   border: 2px solid;
   font-size: 12px;
   line-height: 16px;
+  white-space: nowrap;
 }
 .wide .links {
   margin-top: 16px;
@@ -723,16 +934,24 @@ button.block {
 /* ---- Contact ---- */
 
 /* The email address: the first thing on the page. It is built like the blocks of the profiles, with
-   an icon taller than the text and the text at its middle, and fits on one line down to 320px. */
+   an icon taller than the text and the text at its middle, and fits on one line down to 272px. */
 .mail {
   font-size: 24px;
   line-height: 32px;
 }
 .mail a {
   display: inline-flex;
+  position: relative;
   align-items: center;
   gap: 16px;
+  max-width: 100%;
   text-decoration: none;
+}
+/* A 48px tall target, as large as the black block on hover */
+.mail a::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
 }
 .mail a:hover {
   box-shadow: 0 0 0 8px var(--black);
@@ -742,6 +961,10 @@ button.block {
   width: 40px;
   height: 30px;
   fill: currentColor;
+}
+.mail span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 /* The same underline as every link, under the words only */
 .mail span,
@@ -763,6 +986,11 @@ button.block {
   .mail svg {
     width: 32px;
     height: 24px;
+  }
+}
+@media (max-width: 319px) {
+  .mail {
+    font-size: 16px;
   }
 }
 
@@ -826,7 +1054,7 @@ body:has(.paper) {
 }
 @media (min-width: 624px) {
   body:has(.paper) {
-    --column: min(960px, 100% - 64px);
+    --column: min(960px, 100% - 64px - var(--safe-left) - var(--safe-right));
   }
 }
 .top {
@@ -884,7 +1112,7 @@ body:has(.paper) {
 /* ---- Footer ---- */
 
 .end {
-  padding-block: 24px;
+  padding-block: 24px calc(24px + env(safe-area-inset-bottom, 0px));
   background: var(--black);
 }
 .size {
@@ -894,9 +1122,9 @@ body:has(.paper) {
   line-height: 16px;
 }
 
-/* ---- Small tablets, and laptops with a short window ---- */
+/* ---- Small tablets ---- */
 
-@media (max-width: 831px), (max-height: 719px) {
+@media (max-width: 831px) {
   .parts > li {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -999,6 +1227,31 @@ body:has(.paper) {
   .heading h1 {
     font-size: calc(3px * var(--jersey));
     line-height: 40px;
+  }
+  .links {
+    column-gap: 16px;
+  }
+}
+/* Folded phones, and anything smaller */
+@media (max-width: 287px) {
+  .column {
+    padding-inline: 12px;
+  }
+  .size {
+    padding-left: 12px;
+  }
+  .heading h1,
+  .top .heading h1 {
+    font-size: calc(2px * var(--jersey));
+    line-height: 32px;
+  }
+  .body .lead {
+    font-size: 20px;
+    line-height: 28px;
+  }
+  .map h2,
+  .index a {
+    font-size: 20px;
   }
 }
 

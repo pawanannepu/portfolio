@@ -5,6 +5,7 @@ import Page from "../layouts/Page.astro";
 import { profiles, username } from "../profiles";
 import { author, email } from "../site";
 
+const [mailbox, host] = email.split("@");
 const names = profiles.map(({ name }) => name);
 ---
 
@@ -17,7 +18,11 @@ const names = profiles.map(({ name }) => name);
           <svg viewBox="0 3 24 18" aria-hidden="true">
             <path d="M2 3h20a2 2 0 0 1 2 2v.7l-12 7.5L0 5.7V5a2 2 0 0 1 2-2zM0 8.1l12 7.5 12-7.5V19a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z" />
           </svg>
-          <span>{email}</span>
+          {/* On the narrowest screens, it breaks before the @ */}
+          <span>
+            {mailbox}
+            <wbr />@{host}
+          </span>
         </a>
       </p>
       <p class="lead">

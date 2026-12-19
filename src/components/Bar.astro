@@ -27,7 +27,17 @@ const current = ({ name, href }: (typeof entries)[number]) =>
   <a class="me" href={to("")}>
     <img src={avatar.src} width="32" height="32" alt={`${author}, home page`} />
   </a>
-  <ul>
+  {/* Small screens only: three dashes that open the list, and a cross that closes it */}
+  <button class="menu" type="button" popovertarget="menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+      <path class="dashes" d="M0 2h24v4H0zM0 10h24v4H0zM0 18h24v4H0z" />
+      <path
+        class="cross"
+        d="M0 0h8v4H0zM16 0h8v4h-8zM4 4h16v4H4zM8 8h8v8H8zM4 16h16v4H4zM0 20h8v4H0zM16 20h8v4h-8z"
+      />
+    </svg>
+  </button>
+  <ul id="menu" popover>
     {entries.map((entry) => (
       <li>
         <a href={entry.href} aria-current={current(entry)}>
@@ -37,3 +47,9 @@ const current = ({ name, href }: (typeof entries)[number]) =>
     ))}
   </ul>
 </nav>
+
+<script>
+  // A phone that is turned on its side may have room for the whole bar, so the open list closes
+  const list = document.querySelector<HTMLElement>("#menu");
+  matchMedia("(max-width: 767px)").addEventListener("change", () => list?.hidePopover?.());
+</script>
